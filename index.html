@@ -459,7 +459,7 @@ const TRIBES = {
     clues:['Ton bureau, c\'est une piscine à débordement.','Si le logo ne se voit pas, ça ne compte pas.','Tu filmes l\'unboxing de ton petit-déjeuner.','Code promo dans la bio, évidemment.']},
   nolife:{name:'No life de Warcraft', as:'un no life en raid depuis trois jours', budget:120, pal:'noir gris marine violet vert bordeaux',
     clues:['Tu n\'as pas vu la lumière du jour depuis le dernier patch.','Ton fauteuil a coûté plus cher que toute ta garde-robe.','Tes chaussettes vont avec tes claquettes. Toujours.','Ton sweat a été offert avec une édition collector.']},
-  seizieme:{name:'Fraîcheur du 16e', as:'un jeune du 16e', budget:1500, pal:'marine blanc beige noir ciel camel gris',
+  seizieme:{name:'Fraîcheur du 16e', as:'un jeune du 16e', budget:2500, pal:'marine blanc beige noir ciel camel gris',
     clues:['Tu dis « wesh » mais tu habites avenue Mozart.','Ta doudoune vaut le loyer d\'un studio.','Rallye le samedi soir, sac en toile pliable le reste de la semaine.','Tes baskets sont blanches et elles le resteront.']},
   kaira:{name:'Kaira du 93', as:'un kaira du 93', budget:600, pal:'noir blanc gris marine rouge or vertb ciel',
     clues:['Ton survêtement coûte plus cher qu\'un costume.','La sacoche ne se quitte pas, même pour dormir.','Tes requins, tu les nettoies à la brosse à dents.','La doudoune se porte même en juin.']},
@@ -703,7 +703,7 @@ const ITEMS = RAW.map(([id,cat,brand,name,price,colors,draw,aff,o])=>{
 const BY = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const AFF_ADD={
 nolife:{survet:3,techfleece:1,zip_gris:2,claquettes:3,ch_tennis:2,crocs:2,casque:1,tee_uni:1,loupe:1,cargo:1,polo_rl:-2,trench:-3,louboutin:-3,sebago:-2,chino_rouge:-2,blazer:-2,weston:-3,kelly:-3,manteau:-2,repetto:-2},
-seizieme:{moncler:3,polo_rl:2,sweat_ami:2,veja:2,stan:2,af1:1,pliage:3,airpods:3,apc:2,'501':1,chino_beige:1,ny:2,sansmanches:1,tee_box:1,hoodie_box:1,survet:-2,crocs:-3,polaire_q:-3,bermuda:-3,hawai:-2,eastpak:-2,cap_rando:-3,sandales_rando:-3},
+seizieme:{moncler:3,polo_rl:3,sweat_ami:2,veja:2,stan:3,af1:1,pliage:3,airpods:3,apc:2,'501':1,chino_beige:1,ny:2,sansmanches:1,tee_box:1,hoodie_box:1,survet:-2,crocs:-3,polaire_q:-3,bermuda:-3,hawai:-2,eastpak:-2,cap_rando:-3,sandales_rando:-3},
 kaira:{survet_lac:3,sacoche:3,chaine:2,nuptse:3,ch_tennis:2,cap_box:1,ny:2,bob:1,af1:2,techfleece:3,banane:1,airpods:1,polo_lac:2,survet_veste:2,claquettes:1,creoles:1,polo_rl:-1,chino_rouge:-3,sebago:-3,trench:-3,barbour:-3,birk:-3,tote_lib:-3,crocs:-2,pull_epaules:-3,repetto:-3},
 btp:{marcel:2,tee_uni:1,casio:2,cap_rando:1,ny:1,bob:1,banane:1,survet:1,polo_lac:1,doubleknee:2,workboots:2,cargo:1,louboutin:-3,kelly:-3,chiquito:-3,trench:-3,pull_epaules:-3,repetto:-3,weston:-3},
 ysl:{perfecto:3,robe_noire:2,choker:1,wayfarer:2,oeil_chat:2,louboutin:2,colroule:1,blazer:1,cuir:1,crocs:-3,polaire_q:-3,bermuda:-3,hawai:-3,survet:-3,tee_run:-3,sandales_rando:-3},
