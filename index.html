@@ -563,6 +563,22 @@ const TRIBES = {
     clues:['Ton latte art est plus soigné que ton appartement.','Le tablier en toile, c\'est ton armure.','Ton bonnet tient au-dessus des oreilles, par miracle.','Tes boots ont plus d\'ancienneté que la machine à café.']},
   philo:{name:'Prof de philo', as:'un prof de philo', budget:900, pal:'noir gris camel bordeaux vertb marine beige',
     clues:['Tu réponds aux questions par d\'autres questions.','Ton col roulé pense à ta place.','L\'écharpe reste, même en classe.','Ton cartable en cuir a connu Mai 68.']},
+  parisienne:{name:'Parisienne d\'Instagram', as:'une Parisienne d\'Instagram', budget:900, pal:'marine blanc rouge noir beige camel paille',
+    clues:['Tu poses avec une baguette que tu ne mangeras jamais.','Le béret, c\'est pour la photo, pas pour la pluie.','Ta marinière a vu plus de ponts que de bateaux.','Rouge à lèvres, panier en osier, et un croissant à la main.']},
+  touriste:{name:'Touriste américain à Paris', as:'un touriste américain', budget:400, pal:'blanc gris marine beige rouge ciel kaki noir',
+    clues:['Tu as visité le Louvre en quarante minutes.','Ta banane contient ton passeport et trois dollars.','Tes baskets sont blanches, épaisses et ultra confortables.','Tu cherches un Starbucks avec un plan en papier.']},
+  rappeur:{name:'Rappeur de SoundCloud', as:'un rappeur de SoundCloud', budget:900, pal:'noir blanc rouge violet or rose argent gris',
+    clues:['Ton dernier son a 312 écoutes, dont 300 de ta mère.','Plus il y a de chaînes, plus le flow est lourd.','Les lunettes de soleil, même en studio.','Le micro ne te quitte jamais, même au Lidl.']},
+  golfeur:{name:'Retraité du golf de Deauville', as:'un retraité du golf de Deauville', budget:900, pal:'blanc marine rose jaune ciel vert beige vertb camel',
+    clues:['Départ au trou n° 1 à 8 h 12 précises.','Ton pantalon est d\'une couleur qu\'on ne voit que sur un green.','Le pull se noue sur les épaules, évidemment.','Tu parles de ton handicap comme d\'une médaille.']},
+  banquier:{name:'Banquier d\'affaires', as:'un banquier d\'affaires', budget:4000, pal:'marine gris noir blanc ciel bordeaux or argent camel',
+    clues:['Tu dors quatre heures par nuit, au bureau.','Ta montre vaut plus que la voiture de ton stagiaire.','Le journal saumon sous le bras, toujours.','Tes souliers sont faits main, et ça se voit.']},
+  motard:{name:'Motard du dimanche', as:'un motard du dimanche', budget:900, pal:'noir rouge denim gris argent orange marine',
+    clues:['Tu sors la moto quand il fait plus de 18 °C.','Le casque ne quitte pas ta main, même au café.','Le cuir, c\'est la sécurité, et le style.','Tu salues tous les autres motards. Tous.']},
+  surfeur:{name:'Surfeur de Biarritz', as:'un surfeur de Biarritz', budget:500, pal:'ciel blanc beige jaune orange vert kaki',
+    clues:['La houle est bonne, le reste peut attendre.','Tes tongs ont plus de kilomètres que ta voiture.','Les coquillages autour du cou, c\'est obligatoire.','Ta planche est plus grande que toi.']},
+  papabobo:{name:'Jeune papa bobo', as:'un jeune papa bobo', budget:900, pal:'beige camel kaki marine gris blanc moutarde ecaille vert noir',
+    clues:['Ton bébé s\'appelle Céleste et il a déjà des Veja.','Le porte-bébé est ton nouvel accessoire de mode.','Tu bois ton café au lait d\'avoine, en marchant.','Ta barbe et ton bonnet ont le même âge : trois ans.']},
   decathlon:{name:'Esprit Decathlon', as:'un rayon Decathlon', budget:120, pal:'ciel marine gris noir jaune vert fluo beige',
     clues:['Une polaire à 9,99 €, c\'est imbattable.','Tout est respirant, imperméable ou anti-UV.','Tu es prêt pour le GR20, mais tu vas à la boulangerie.','Ton sac fait 20 litres pour transporter une baguette.']}
 };
@@ -809,6 +825,29 @@ const RAW = [
 ['macbook','prop','Apple','MacBook couvert de stickers',2499,'argent gris','laptop','',{}],
 ['gobelet','prop','Festival','Gobelet de bière tiède',7,'jaune','cup','',{}],
 ['rosaire_cafe','prop','Starbucks','Frappuccino caramel XXL',7,'beige','frap','',{}],
+['sweat_college','top','Champion','Sweat à capuche universitaire',65,'gris marine rouge','hoodie','',{print:'COLLEGE'}],
+['tee_surf','top','Rip Curl','T-shirt « ALOHA »',30,'blanc ciel jaune','tee','',{print:'ALOHA'}],
+['survet_velours','jacket','Juicy Couture','Veste de survêt en velours',120,'rose violet noir','tracktop','',{pat:'cord'}],
+['bas_velours','bottom','Juicy Couture','Bas de survêt en velours',100,'rose violet noir','jogger','',{pat:'cord'}],
+['pantalon_golf','bottom','Ralph Lauren Golf','Pantalon de golf pastel',140,'rose jaune ciel vert','chino','',{}],
+['boardshort','bottom','Billabong','Boardshort',55,'orange ciel vert','shortsMid','',{pat:'hawai'}],
+['robe_vichy','dress','Rouje','Robe vichy',165,'rouge marine noir','dressMidi','',{pat:'vichy'}],
+['costume_ajuste','jacket','Hugo Boss','Veste de costume ajustée',450,'marine gris noir','blazer','',{}],
+['blouson_moto','jacket','Dainese','Blouson de moto en cuir',480,'noir rouge','leather','',{}],
+['bottes_moto','shoes','Harley-Davidson','Bottes de moto',220,'noir camel','docs','',{}],
+['chaussures_golf','shoes','FootJoy','Chaussures de golf',160,'blanc camel','derby','',{}],
+['casquette_golf','hat','Golf de Deauville','Casquette du club',30,'blanc marine','cap','',{print:'GOLF'}],
+['durag','hat','Sans marque','Durag en satin',15,'noir rouge violet argent','durag','',{}],
+['appareil','prop','Canon','Appareil photo autour du cou',450,'noir','camera','',{}],
+['plan','prop','Office du tourisme','Plan de Paris déplié',0,'blanc','map','',{}],
+['planche','prop','Surf shop de la Côte','Planche de surf',390,'blanc jaune ciel','surfboard','',{}],
+['porte_bebe','prop','Ergobaby','Porte-bébé avec bébé',140,'kaki beige gris','babycarrier','',{}],
+['casque_moto','prop','Shoei','Casque de moto à la main',380,'noir rouge blanc','helmet','',{}],
+['club_golf','prop','Callaway','Club de golf',220,'argent','golfclub','',{}],
+['journal_saumon','prop','Les Échos','Journal saumon sous le bras',3,'saumon','pinkpaper','',{}],
+['micro','prop','Shure','Micro de scène',110,'noir','mic','',{}],
+['croissant','prop','Boulangerie du coin','Croissant au beurre',1,'camel','croissant','',{}],
+['console','prop','Nintendo','Console portable',300,'gris rouge ciel','handheld','',{}],
 ['rolex','wrist','Rolex','Montre héritée de Papy',0,'or argent','watch','b3 o1 g1 x1 r-2',{}],
 ['applewatch','wrist','Apple','Apple Watch Ultra',899,'argent noir','smartwatch','s3 d1 b-1 r-2',{}],
 ['casio','wrist','Casio','Montre F-91W',20,'noir or','casio','h3 r1 g1 w1 c1',{}],
@@ -863,6 +902,17 @@ Object.entries({
  gobelet:{metal:3,teufeur:2,petanque:1,ringard:1,colo:-3,yoga:-3},
  rosaire_cafe:{seizieme:2,ringard:2,consultant:1,dubai:1,barista:-3,hipster:-3,philo:-2}
 }).forEach(([id,m])=>Object.assign(BY[id].aff,m));
+Object.entries({
+ parisienne:{mariniere:3,beret:3,repetto:3,panier:3,baguette:3,croissant:3,robe_vichy:3,trench:2,carre:2,oeil_chat:2,apc:1,plissee:1,cardigan:1,tote_lib:1,perche:-2,tee_box:-3,survet:-3,crocs:-3,tn:-3},
+ touriste:{sweat_college:3,bermuda:3,nb:3,ch_tennis:3,ny:3,appareil:3,plan:3,rosaire_cafe:3,af1:2,perche:2,banane:2,cap_rando:1,tee_uni:1,polaire_p:1,weston:-3,repetto:-2,louboutin:-3,beret:-2},
+ rappeur:{micro:3,chaine:3,y2k:3,durag:3,survet_velours:3,hoodie_box:2,tee_box:2,bas_velours:2,creoles:2,af1:2,tn:2,cap_box:2,moncler:2,vapoteuse:2,polo_rl:-2,sebago:-3,birk:-3,tote_lib:-3},
+ golfeur:{polo_lac:3,polo_rl:3,pantalon_golf:3,chaussures_golf:3,casquette_golf:3,club_golf:3,pull_epaules:3,rolex:2,chino_beige:2,sansmanches:1,aviator:1,survet:-3,docs:-3,tee_box:-3,crocs:-3},
+ banquier:{costume_ajuste:3,oxford:3,cravate:3,weston:3,rolex:3,cartable:3,journal_saumon:3,pinces:3,manteau:2,trench:2,applewatch:1,macbook:1,survet:-3,crocs:-3,tee_greve:-3,sarouel:-3,bob:-3},
+ motard:{blouson_moto:3,perfecto:3,bottes_moto:3,casque_moto:3,'501':3,bandana:3,aviator:3,docs:3,cuir:2,troue:1,tee_metal:1,fiole:1,louboutin:-3,repetto:-3,polo_rl:-2,tongs:-3},
+ surfeur:{boardshort:3,tee_surf:3,tongs:3,coquillages:3,planche:3,hawai:2,bob:2,bracelets:2,oakley:2,short_lin:1,kway:1,manteau:-3,weston:-3,costume_ajuste:-3,louboutin:-3},
+ papabobo:{porte_bebe:3,veja:3,watchhat:3,chino_beige:3,apc:3,sansmanches:2,matcha:3,tote_lib:3,flanelle:2,ecaille:3,casio:1,peak:1,birk:1,tee_box:-2,chaine:-3,louboutin:-3,tn:-3},
+ motard2:{}, nolife:{console:3}, ringard:{console:2,perche:3}, carhartt:{appareil:1}, hipster:{appareil:2,vinyle:3}, dubai:{perche:3}, ysl:{appareil:1}
+}).forEach(([t,m])=>Object.entries(m).forEach(([id,v])=>{ if(BY[id]) BY[id].aff[t]=v; }));
 /* équilibrage : plus de pièces phares pour les styles qui en manquaient */
 Object.entries({
  btp:{casio:3,marcel:3}, ysl:{wayfarer:3,choker:2,robe_noire:3,louboutin:3}, chasseur:{velours:3,torsade:3,paraboot:3,rolex:2,cordon:2},
@@ -873,7 +923,7 @@ Object.entries({
  chasseur2:{}, agri2:{}
 }).forEach(([t,m])=>Object.entries(m).forEach(([id,v])=>{ if(BY[id]) BY[id].aff[t]=v; }));
 /* budgets recalés pour que la tenue idéale de chaque style tienne dedans */
-Object.entries({revo:340,nolife:270,kaira:750,btp:210,petanque:260,metal:990,teufeur:380,profcp:610,immo:880,crossfit:770,mamie:600,dj:970,philo:2030}).forEach(([t,v])=>{ TRIBES[t].budget=v; });
+Object.entries({motard:1600,surfeur:720,papabobo:1250,revo:340,nolife:270,kaira:750,btp:210,petanque:260,metal:990,teufeur:380,profcp:610,immo:880,crossfit:770,mamie:600,dj:970,philo:2030}).forEach(([t,v])=>{ TRIBES[t].budget=v; });
 Object.entries({rolex:3,chaine:2,aviator:2,y2k:2,tee_box:1,nuptse:1,af1:1,applewatch:2,trench:1,cap_box:1,hoodie_box:1,banane:1,chiquito:2,sacoche:1}).forEach(([id,v])=>BY[id].aff.dubai=v);
 
 const SKINS = [['#F8DCC6','Très claire'],['#F1C7A6','Claire'],['#E3B288','Dorée'],['#CC9567','Mate'],['#B07A4E','Olive'],['#8E5A38','Brune'],['#6A4029','Foncée'],['#47291A','Ébène']];
@@ -931,6 +981,7 @@ function patDef(id,pat,c){
     case 'sequin': return W(5,5,`<rect width="5" height="5" fill="${c}"/><circle cx="1.5" cy="1.5" r="1.3" fill="${l}"/><circle cx="4" cy="4" r="1.1" fill="${d}"/><circle cx="1.6" cy="1.2" r=".4" fill="#fff"/>`);
     case 'net': return W(5,5,`<path d="M0 0L5 5M5 0L0 5" stroke="${c}" stroke-width=".7"/>`);
     case 'sheen': return W(12,24,`<rect width="12" height="24" fill="${c}"/><path d="M-2 26 L14 -2" stroke="${hi(c)}" stroke-width="4" opacity=".45"/>`);
+    case 'vichy': return W(8,8,`<rect width="8" height="8" fill="#FFFDF8"/><rect width="4" height="8" fill="${c}" opacity=".45"/><rect width="8" height="4" fill="${c}" opacity=".45"/>`);
     case 'dots': return W(8,8,`<rect width="8" height="8" fill="${c}"/><circle cx="4" cy="4" r="1.5" fill="${l}"/>`);
     case 'argyle': return W(12,16,`<rect width="12" height="16" fill="${c}"/><path d="M6 0 L12 8 L6 16 L0 8Z" fill="${d}" opacity=".6"/><path d="M0 0L12 16M12 0L0 16" stroke="${l}" stroke-width=".6"/>`);
   }
@@ -1207,12 +1258,25 @@ laptop:(c)=>`<g transform="rotate(-6 46 206)"><rect x="26" y="192" width="40" he
 cup:()=>`<path d="M44 202 L64 202 L61 230 L47 230 Z" fill="#FFC83D" fill-opacity=".85" stroke="#C3C7CF"/><path d="M44 202 Q48 196 54 199 Q60 195 64 202 Z" fill="#FFFDF8"/>`,
 frap:()=>`<path d="M44 200 L64 200 L61 232 L47 232 Z" fill="#E8D3B0" stroke="#D9D2C4"/><path d="M44 200 Q54 186 64 200 Z" fill="#FFFDF8"/><path d="M46 196 Q54 192 62 196" stroke="#B9824A" stroke-width="1.6" fill="none"/><path d="M56 192 L60 176" stroke="#25B472" stroke-width="2.2"/><circle cx="54" cy="215" r="4" fill="#25B472"/>`
 });
+Object.assign(DRAW,{
+durag:(c)=>`<path d="M73 54 Q70 20 100 20 Q130 20 127 54 Q114 44 100 44 Q86 44 73 54 Z" fill="${c}"/><path d="M100 21 L100 44" stroke="${shade(c,-.2)}" stroke-width="1"/><path d="M84 26 Q100 22 116 26" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/><path d="M124 48 Q134 80 128 112" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+camera:(c)=>`<path d="M44 204 Q50 150 88 100 M64 204 Q70 160 112 100" stroke="#25232D" stroke-width="1.4" fill="none"/><rect x="40" y="200" width="28" height="19" rx="3" fill="${c}"/><circle cx="54" cy="210" r="6.5" fill="#3B3352" stroke="#C3C7CF" stroke-width="1.5"/><circle cx="54" cy="210" r="2.5" fill="#86CBFF"/><rect x="60" y="197" width="6" height="4" rx="1" fill="#C3C7CF"/>`,
+map:()=>`<g transform="rotate(-8 46 210)"><rect x="22" y="194" width="48" height="32" fill="#FBF6E6" stroke="#D9D2C4"/><path d="M38 194 V226 M54 194 V226" stroke="#D9D2C4"/><path d="M24 214 Q40 204 50 212 T68 204" stroke="#86CBFF" stroke-width="2.4" fill="none"/><path d="M26 200 L64 222 M30 224 L60 198" stroke="#F29A86" stroke-width="1.2"/><circle cx="46" cy="208" r="2" fill="#D92B3F"/></g>`,
+surfboard:(c)=>`<ellipse cx="30" cy="200" rx="12" ry="72" fill="${c}" stroke="${det(c)}" stroke-width="1"/><path d="M30 130 L30 270" stroke="${det(c)}" stroke-width="1"/><path d="M24 250 L30 266 L36 250" fill="${det(c)}"/><path d="M22 170 Q30 166 38 170" stroke="#FF7A2F" stroke-width="3" fill="none"/>`,
+babycarrier:(c)=>`<path d="M80 104 L88 126 M120 104 L112 126" stroke="${det(c)}" stroke-width="4"/><circle cx="100" cy="118" r="10" fill="#F1C7A6"/><path d="M90 116 Q90 105 100 105 Q110 105 110 116 Z" fill="#FFC83D"/><circle cx="96" cy="120" r="1.1" fill="${INK}"/><circle cx="104" cy="120" r="1.1" fill="${INK}"/><path d="M84 126 Q100 120 116 126 L114 170 Q100 178 86 170 Z" fill="${c}"/><path d="M90 140 Q100 136 110 140" stroke="${det(c)}" stroke-width="1.2" fill="none"/><rect x="76" y="176" width="48" height="7" rx="3" fill="${det(c)}"/>`,
+helmet:(c)=>`<path d="M36 236 Q36 204 56 204 Q76 204 76 236 Z" fill="${c}"/><path d="M48 218 Q60 212 76 220 L76 230 Q62 226 48 230 Z" fill="#25232D"/><path d="M42 212 Q52 206 62 208" stroke="#fff" stroke-width="2" opacity=".4" fill="none"/>`,
+golfclub:(c)=>`<path d="M55 206 L38 330" stroke="${c}" stroke-width="2.4"/><rect x="51" y="200" width="7" height="16" rx="2" fill="#25232D"/><path d="M38 330 L28 334 L30 340 L44 334 Z" fill="${c}"/>`,
+pinkpaper:()=>`<g transform="rotate(-30 46 206)"><rect x="38" y="176" width="15" height="56" rx="6" fill="#F4C3A7" stroke="#E3A486"/><path d="M41 186 L50 186 M41 192 L50 192 M41 198 L50 198 M41 204 L48 204" stroke="#8A5A44" stroke-width="1"/></g>`,
+mic:()=>`<path d="M54 222 Q40 260 46 300" stroke="#25232D" stroke-width="1.2" fill="none"/><rect x="51" y="198" width="7" height="24" rx="3" fill="#25232D"/><circle cx="54.5" cy="194" r="7" fill="#A6A3B0"/><path d="M49 191 L60 191 M48 195 L61 195 M49 199 L60 199" stroke="#6C6285" stroke-width=".8"/>`,
+croissant:()=>`<path d="M38 214 Q54 194 72 212 Q66 206 62 212 Q58 204 54 210 Q50 204 46 212 Q42 208 38 214 Z" fill="#D9A35A" stroke="#B9824A" stroke-width="1"/><path d="M46 212 Q54 216 62 212" stroke="#F3D59B" stroke-width="1" fill="none"/>`,
+handheld:(c)=>`<rect x="42" y="198" width="26" height="30" rx="4" fill="${c}"/><rect x="46" y="202" width="18" height="12" rx="1" fill="#9BC26B"/><path d="M47 220 h6 M50 217 v6" stroke="#25232D" stroke-width="2"/><circle cx="62" cy="219" r="2" fill="#D92B3F"/><circle cx="58" cy="223" r="2" fill="#D92B3F"/>`
+});
 const BACK = {
   hoodie:c=>`<path d="M76 106 Q72 80 100 82 Q128 80 124 106 Z" fill="${det(c)}"/>`,
   kway:c=>`<path d="M78 104 Q74 84 100 84 Q126 84 122 104 Z" fill="${det(c)}"/>`,
   parka:c=>`<path d="M78 104 Q74 84 100 84 Q126 84 122 104 Z" fill="${det(c)}"/>`
 };
-const THUMB = {keys:'36 214 44 34',book:'30 188 40 46',flask:'38 188 34 42',cig:'44 164 42 64',vape:'40 176 40 54',matcha:'38 176 34 60',selfie:'12 98 50 120',mug:'38 198 38 34',skate:'18 158 38 100',padel:'34 210 40 64',baguette:'10 148 80 104',can:'40 196 28 36',vinyl:'24 178 44 48',mag:'22 176 50 62',level:'20 214 66 26',laptop:'20 184 54 44',cup:'38 190 32 46',frap:'38 172 34 64',bottle:'128 178 34 58',trolley:'124 200 60 124',whistle:'78 92 44 60',woodbeads:'78 90 44 50',rainbonnet:'60 8 80 84',coverall:'30 80 140 280',apron:'50 84 100 184',dress:'30 80 140 262',ears:'64 44 72 40',headphones:'62 10 76 66',headsetRGB:'62 10 76 72',wired:'62 52 76 124',tights:'60 186 80 176',fishnet:'60 186 80 176',kelly:'116 200 56 56',basket:'116 200 56 58',top:'34 78 132 140',bottom:'50 182 100 184',shoes:'60 300 80 64',socks:'62 286 76 76',jacket:'30 80 140 196',neck:'56 56 88 128',
+const THUMB = {durag:'60 14 84 100',camera:'34 94 84 130',map:'18 186 58 46',surfboard:'14 124 34 156',babycarrier:'70 96 60 92',helmet:'32 200 48 40',golfclub:'22 196 42 148',pinkpaper:'22 172 50 66',mic:'38 184 30 120',croissant:'34 196 42 24',handheld:'38 194 34 38',keys:'36 214 44 34',book:'30 188 40 46',flask:'38 188 34 42',cig:'44 164 42 64',vape:'40 176 40 54',matcha:'38 176 34 60',selfie:'12 98 50 120',mug:'38 198 38 34',skate:'18 158 38 100',padel:'34 210 40 64',baguette:'10 148 80 104',can:'40 196 28 36',vinyl:'24 178 44 48',mag:'22 176 50 62',level:'20 214 66 26',laptop:'20 184 54 44',cup:'38 190 32 46',frap:'38 172 34 64',bottle:'128 178 34 58',trolley:'124 200 60 124',whistle:'78 92 44 60',woodbeads:'78 90 44 50',rainbonnet:'60 8 80 84',coverall:'30 80 140 280',apron:'50 84 100 184',dress:'30 80 140 262',ears:'64 44 72 40',headphones:'62 10 76 66',headsetRGB:'62 10 76 72',wired:'62 52 76 124',tights:'60 186 80 176',fishnet:'60 186 80 176',kelly:'116 200 56 56',basket:'116 200 56 58',top:'34 78 132 140',bottom:'50 182 100 184',shoes:'60 300 80 64',socks:'62 286 76 76',jacket:'30 80 140 196',neck:'56 56 88 128',
   hat:'46 0 108 66',glasses:'68 44 64 32',wrist:'42 188 28 28',
   tote:'118 96 62 116',backpack:'118 96 62 104',pliage:'118 96 66 118',fanny:'64 96 72 94',sacoche:'64 96 92 108',minibag:'132 210 26 30',briefcase:'122 204 48 52'};
 
