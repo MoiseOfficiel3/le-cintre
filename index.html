@@ -954,6 +954,11 @@ Object.entries({
  barista:{tee_poche:3,flanelle:3,apc:3,doubleknee:3,casio:3},
  chasseur2:{}, agri2:{}
 }).forEach(([t,m])=>Object.entries(m).forEach(([id,v])=>{ if(BY[id]) BY[id].aff[t]=v; }));
+Object.entries({
+ kaira:{ny:3,af1:3,ch_tennis:3,maillot_psg:3}, metal:{troue:3,bandana:3,parka:2},
+ consultant:{veja:3,stan:3,airpods:3,applewatch:3}, immo:{cravate:3,aviator:3,sacoche:3,applewatch:3},
+ mamie:{plissee:3,collants:3,cardigan:3,perles:3,loupe:3,foulard:3}, rappeur:{tee_box:3,hoodie_box:3,af1:3,creoles:3,cap_box:3,bas_velours:3,tn:3}
+}).forEach(([t,m])=>Object.entries(m).forEach(([id,v])=>{ if(BY[id]) BY[id].aff[t]=v; }));
 /* budgets recalés pour que la tenue idéale de chaque style tienne dedans */
 Object.entries({motard:1600,surfeur:720,papabobo:1250,revo:340,nolife:270,kaira:750,btp:210,petanque:260,metal:990,teufeur:380,profcp:610,immo:880,crossfit:770,mamie:600,dj:970,philo:2030}).forEach(([t,v])=>{ TRIBES[t].budget=v; });
 Object.entries({rolex:3,chaine:2,aviator:2,y2k:2,tee_box:1,nuptse:1,af1:1,applewatch:2,trench:1,cap_box:1,hoodie_box:1,banane:1,chiquito:2,sacoche:1}).forEach(([id,v])=>BY[id].aff.dubai=v);
@@ -1972,20 +1977,25 @@ function styleOf(tid, ids){
   const vals=ids.map(id=>BY[id].aff[tid]||0);
   const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
   const sig=vals.filter(v=>v>=3).length;
-  const fit=Math.max(0,Math.min(1,(avg+.6)/3.2))*5 + Math.min(1,sig*.34);
+  const intrus=vals.filter(v=>v<0).length;
+  const fit=Math.max(0,Math.min(1,(avg-.2)/2.7))*5 + Math.min(1,sig*.25);
   const pal=TRIBES[tid].pal.split(' ');
   const keys=ids.map(ckey);
-  const harm=keys.filter(k=>pal.includes(k)).length/keys.length*2;
-  return {fit,harm,avg,style:fit+harm};
+  let harm=keys.filter(k=>pal.includes(k)).length/keys.length*1.5;
+  if(keys.some((k,i)=>keys.indexOf(k)!==i)) harm+=.5;
+  const vivid=new Set(keys.filter(k=>!PAL[k][1])).size; if(vivid>3) harm-=(vivid-3)*.5;
+  harm=Math.max(0,harm);
+  return {fit,harm,avg,intrus,style:fit+harm};
 }
 function score(){
   const th=tribe(), ids=Object.values(state.equip);
   const me=styleOf(state.tribe,ids);
-  const extras=['socks','jacket','neck','hat','ears','glasses','bag','wrist','prop'].filter(k=>state.equip[k]).length;
-  const extra=Math.min(1,extras*.25);
+  const acc=Object.entries(state.equip).filter(([c])=>!['top','bottom','dress','shoes'].includes(c)).map(([c,id])=>BY[id].aff[state.tribe]||0);
+  const extras=acc.filter(v=>v>=2).length, badAcc=acc.filter(v=>v<=0).length;
+  const extra=Math.min(1,extras*.34)-badAcc*.3;
   const t=total(), over=Math.max(0,t-th.budget);
   const bud = over ? Math.max(-3,1-over/th.budget*6) : 1;
-  const outfit=me.fit+me.harm+extra+bud-.5*(state.hints||0);
+  const outfit=me.fit+me.harm+extra+bud-.5*me.intrus-.5*(state.hints||0);
   const withSitu = state.situScore!=null ? outfit*.7+state.situScore*1.5 : outfit;
   const final=Math.max(0,Math.min(10,Math.round(withSitu*2)/2));
   const ranks=Object.keys(TRIBES).map(k=>({k,s:styleOf(k,ids).style})).sort((a,b)=>b.s-a.s);
