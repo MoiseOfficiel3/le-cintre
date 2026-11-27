@@ -335,6 +335,28 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-wr
   .fbtn{width:42px;height:42px;font-size:14px}
   .flabel{font-size:9px}
 }
+.situ{display:grid;gap:12px}
+.situ-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.situ-head .lbl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.situ-head button{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:4px 12px;font:600 12px var(--body)}
+.scene{border-radius:14px;overflow:hidden;border:3px solid var(--ink);background:#EEE;line-height:0}
+.scene svg{width:100%;height:auto;display:block}
+.situ-lieu{margin:0;font-weight:600;color:var(--ink)!important}
+.situ-who{font-size:13px;color:var(--muted)}
+.bubble{position:relative;background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 16px;font-size:16px;font-weight:600}
+.bubble::after{content:"";position:absolute;right:40px;top:-10px;border:10px solid transparent;border-bottom-color:var(--ink);border-top:0}
+.answers{display:grid;gap:8px}
+.ans{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.35;transition:border-color .15s,transform .15s}
+.ans:hover:not(:disabled){border-color:var(--ink);transform:translateX(3px)}
+.ans:disabled{cursor:default;opacity:.65}
+.ans.best{border-color:var(--mint);background:#E4FAF2;opacity:1}
+.ans.wrong{border-color:var(--accent);background:#FFE3EC;opacity:1}
+.situ-fb{margin:0;font-weight:700;min-height:1.4em}
+.situ-fb.ok{color:#128A62}.situ-fb.mid{color:#B9770E}.situ-fb.ko{color:var(--accent)}
+.situ-res{background:var(--wall);border-radius:16px;padding:14px;display:grid;gap:8px;animation:rise .5s 1.35s both}
+.situ-res h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.situ-res .row{font-size:13px;display:grid;gap:2px;border-top:1px dashed var(--line);padding-top:6px}
+.situ-res .row b{font-family:var(--mono);font-weight:500}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 
 @media (max-width:860px){
@@ -464,6 +486,16 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-wr
       <div class="flash" id="flash"></div>
     </div>
     <div class="panel">
+      <div id="situPanel" class="situ" hidden>
+        <div class="situ-head"><span class="lbl">Épreuve de situation · question <b id="situN">1</b>/2 · compte pour 30 % de la note</span><button id="situClaude" hidden>Faire inventer une situation par Claude</button></div>
+        <div class="scene" id="scene"></div>
+        <p class="situ-lieu" id="situLieu"></p>
+        <span class="situ-who">Face à toi : <span id="situWho"></span></span>
+        <div class="bubble" id="situQ"></div>
+        <div class="answers" id="situA"></div>
+        <p class="situ-fb" id="situFb" aria-live="polite"></p>
+        <button class="cta" id="situNext" hidden>Question suivante</button>
+      </div>
       <div id="askPanel" style="display:grid;gap:14px">
         <h2>Le jury t'attend</h2>
         <p>C'est Claude qui note. Il regarde ton look, relit la consigne, vérifie les marques et le budget, puis il rend son verdict. Il ne fera aucun cadeau.</p>
@@ -1456,6 +1488,132 @@ function thumbSvg(it,colorKey){
   return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${r.defs}</defs>${r.back}${r.front}</svg>`;
 }
 
+const SITU = {
+bourge:{p:'salon',lieu:'Rallye du samedi soir dans un hôtel particulier du 7e.',npc:['f','Marie-Clotilde, 19 ans, serre-tête en velours'],q:[
+ ['« Tu es de quelle paroisse, toi ? »',[['« Saint-Louis de Versailles, comme toute la famille depuis 1870. »',1],['« Je ne suis pas trop paroisse, plutôt brunch à Saint-Germain. »',.25],['« Paroisse ? Tu parles d\'un serveur Discord ? »',0],['« Saint-Louis, et mon oncle est évêque, et mon grand-père chevalier de l\'ordre de Malte, et… »',.5]]],
+ ['« Tu fais quoi en août ? »',[['« Île de Ré, chez Bonne-Maman : vélo et pêche à pied. »',1],['« Ibiza avec les potes, villa et DJ set. »',.25],['« Camping à Palavas, mobil-home trois étoiles. »',0],['« Saint-Tropez, sur le yacht de papa, évidemment. »',.5]]]]},
+hipster:{p:'cafe',lieu:'Café de spécialité au bord du canal Saint-Martin, un mardi à 10 h.',npc:['h','Baptiste, barista, moustache en guidon','barista'],q:[
+ ['« Je te sers quoi ? Aujourd\'hui on a un éthiopien en V60, notes de bergamote. »',[['« Le V60. Tu sais à quelle altitude il a poussé ? »',1],['« Un grand Frappuccino caramel, s\'il te plaît. »',0],['« Un expresso, peu importe le grain. »',.25],['« Je torréfie moi-même chez moi, donc je vais juste regarder. »',.5]]],
+ ['« Tu fais quoi dans la vie ? »',[['« Directeur artistique freelance, et je relie des carnets en cuir le week-end. »',1],['« Consultant dans un grand cabinet. »',.25],['« Influenceur, code promo dans la bio. »',0],['« Céramique, vinyle, argentique, podcast, kombucha maison… un peu tout. »',.5]]]]},
+caviar:{p:'galerie',lieu:'Vernissage dans une galerie rive gauche, coupe de champagne bio à la main.',npc:['f','Anne-Laure, éditrice'],q:[
+ ['« Vous avez lu le dernier Annie Ernaux ? »',[['« Bouleversant. On en parlait encore hier au dîner, entre la burrata et le fromage. »',1],['« Je lis surtout des livres de développement personnel. »',.25],['« C\'est qui ? Elle a un compte TikTok ? »',0],['« Je l\'ai lu, et j\'ai signé une tribune dans Libé pour en parler. »',.5]]],
+ ['« Vous avez grandi où ? »',[['« Rive gauche, mais j\'ai fait un stage en Seine-Saint-Denis, donc je connais le terrain. »',1],['« À Versailles, avec mes sept frères et sœurs. »',.25],['« Dans un pavillon à Melun, pourquoi ? »',0],['« Dans le 6e, mais mon cœur est resté avec les ouvriers de Billancourt. »',.5]]]]},
+revo:{p:'fac',t:'GRÈVE !',lieu:'Assemblée générale dans un amphi de la fac.',npc:['h','Malo, 3e année de sociologie'],q:[
+ ['« On vote le blocage pour demain, t\'en dis quoi ? »',[['« Je vote pour, et je ramène les poubelles pour la barricade à 7 h. »',1],['« J\'ai un partiel de finance, ça m\'arrange pas trop. »',.25],['« Blocage de quoi ? Il y a une promo ? »',0],['« Pour, mais d\'abord une motion pour définir le mot « blocage » en sous-commission. »',.5]]],
+ ['« Elles viennent d\'où, tes chaussures ? »',[['« Friperie, 5 euros, elles ont déjà fait trois manifs. »',1],['« Ce sont des Weston, c\'est un investissement. »',0],['« Un cadeau de mes parents, mais je ne cautionne pas. »',.5],['« Decathlon, c\'est pratique pour courir. »',.25]]]]},
+boomer:{p:'camping',lieu:'Camping des Flots Bleus, 18 h, apéro devant le camping-car.',npc:['h','Gérard, 67 ans, retraité de la SNCF'],q:[
+ ['« Alors, vous êtes venus comment ? »',[['« Par la nationale. Les péages, c\'est du vol. »',1],['« En VTC, puis en jet privé. »',0],['« En train, on compense notre carbone. »',.25],['« Par la nationale, et j\'ai fait un tableau Excel des étapes avec le prix de l\'essence. »',.5]]],
+ ['« Vous voulez un petit pastis ? »',[['« Volontiers, et je vous raconte Compostelle. »',1],['« Je ne bois que du kombucha au gingembre. »',.25],['« Non merci, je fais un jeûne de dopamine. »',0],['« Oui, et j\'ai apporté mes cacahuètes, mes chips et mon diaporama de 2011. »',.5]]]]},
+ringard:{p:'club',lieu:'Boîte de nuit de province, soirée « Spécial années 2000 ».',npc:['f','Jessica, 34 ans, pantacourt et piercing au nombril'],q:[
+ ['« T\'as vu, ils passent du Lorie ! »',[['« Trop bien, c\'est ma sonnerie depuis 2004 ! »',1],['« Je préfère la techno minimale berlinoise. »',.25],['« Qui ? »',0],['« Je fais la choré, j\'ai les gants à paillettes dans ma sacoche. »',.5]]],
+ ['« On prend une photo ? »',[['« Grave, je mets les lunettes sur la tête et je fais le signe V. »',1],['« Je ne me prends jamais en photo, question d\'image. »',0],['« OK, mais en noir et blanc, c\'est plus élégant. »',.25],['« Grave, avec le flash de mon téléphone à clapet, c\'est plus authentique. »',.5]]]]},
+silicon:{p:'bureau',lieu:'Open space d\'une start-up à San Francisco, standing desks et kombucha à volonté.',npc:['h','Brad, investisseur'],q:[
+ ['« So, c\'est quoi ta vision ? »',[['« Disrupter la façon dont les gens boivent de l\'eau. Avec l\'IA. »',1],['« Faire un métier qui a du sens, comme boulanger. »',.25],['« Ma vision ? J\'ai des lunettes de vue. »',0],['« Changer le monde, coloniser Mars et lever 300 millions avant le déjeuner. »',.5]]],
+ ['« Tu commences ta journée comment ? »',[['« Réveil 4 h 30, méditation, douche froide, et déjà trois réunions. »',1],['« Café, croissant et Télérama. »',.25],['« Je me lève vers midi, ça dépend. »',0],['« Réveil 3 h, je dors dans un caisson d\'isolation et je mange une seule amande. »',.5]]]]},
+jacquemus:{p:'lavande',lieu:'Défilé dans un champ de lavande en Provence, lumière dorée.',npc:['f','Lou, mannequin'],q:[
+ ['« Tu as vu le mini-sac ? »',[['« Parfait : on ne peut rien mettre dedans, c\'est tout l\'intérêt. »',1],['« Trop petit, je préfère mon sac à dos 20 litres. »',0],['« Joli, mais je préfère les sacs Hermès. »',.25],['« Je l\'ai acheté en trois couleurs, j\'en porte un à chaque doigt. »',.5]]],
+ ['« Ton plan après le défilé ? »',[['« Dîner sous les oliviers, en lin blanc, avec des tomates du jardin. »',1],['« Kebab et Netflix. »',0],['« Afterwork dans un espace de coworking. »',.25],['« Je plonge tout habillé dans une piscine à débordement, pour la photo. »',.5]]]]},
+carhartt:{p:'skate',lieu:'Skatepark sous le périph, fin d\'après-midi.',npc:['h','Yanis, skateur, bonnet au-dessus des oreilles'],q:[
+ ['« Il est d\'où, ton pantalon ? »',[['« Double knee, il a cinq ans, il n\'a jamais vu une machine à laver. »',1],['« Hugo Boss, coupe ajustée. »',0],['« Uniqlo, il était en promo. »',.25],['« Acheté déjà usé, et je l\'ai encore vieilli à la ponceuse. »',.5]]],
+ ['« Tu ride ? »',[['« Un peu. Surtout, je regarde, et j\'ai un avis sur chaque trick. »',1],['« Je ride les vagues à Biarritz, pas le béton. »',.25],['« Je préfère la trottinette électrique. »',0],['« Bien sûr, j\'ai même ma planche tatouée sur le mollet. »',.5]]]]},
+supreme:{p:'rue',lieu:'File d\'attente devant une boutique de streetwear, 6 h du matin, jour de sortie.',npc:['h','Kenzo, revendeur'],q:[
+ ['« T\'es là pour quoi ? »',[['« Le box logo rouge, taille M, pour le revendre le double sur Vinted. »',1],['« Je passais par là, il y a des soldes ? »',0],['« Une parka de surplus militaire. »',.25],['« Toute la collection : j\'ai trois comptes et mon petit cousin fait la queue aussi. »',.5]]],
+ ['« T\'as vu mes nouvelles sneakers ? »',[['« Grosse paire. Tu les portes ou tu les gardes dans la boîte ? »',1],['« Elles ont l\'air confortables pour la rando. »',.25],['« Des chaussures, quoi. »',0],['« Grosse paire, mais j\'ai la même en édition encore plus limitée, signée. »',.5]]]]},
+dubai:{p:'yacht',lieu:'Brunch sur un yacht au large de Dubaï, champagne et drone de tournage.',npc:['f','Kimberly, 1,2 million d\'abonnés'],q:[
+ ['« Tu fais quoi dans la vie ? »',[['« Entrepreneur : ma marque de compléments et ma formation crypto. »',1],['« Prof de philo à Clermont-Ferrand. »',0],['« Je bosse dans un cabinet de conseil. »',.25],['« Entrepreneur, coach, investisseur, philanthrope, et j\'écris un livre sur l\'humilité. »',.5]]],
+ ['« On fait une story ? »',[['« Évidemment. Montre bien la montre, le logo, et mets mon code promo. »',1],['« Non, je préfère vivre le moment. »',.25],['« C\'est quoi une story ? »',0],['« Oui, mais je change trois fois de tenue avant, et l\'hélico doit être dans le cadre. »',.5]]]]},
+nolife:{p:'gaming',lieu:'Ta chambre à 3 h du matin, lumière RGB, raid en cours.',npc:['h','xXDarkLord69Xx, en vocal'],q:[
+ ['« Wipe sur le boss, t\'étais où ?? »',[['« Désolé, ma mère m\'a appelé pour manger, je reviens dans trente secondes. »',1],['« J\'étais au marché bio, il y avait de jolies courges. »',0],['« Je suis allé courir, il faisait beau. »',.25],['« C\'est la faute du healer, et j\'ai 4 000 heures de jeu de plus que toi. »',.5]]],
+ ['« Tu viens à la convention samedi ? »',[['« Évidemment, j\'ai mon cosplay et un sac pour les goodies. »',1],['« Samedi j\'ai un vernissage. »',.25],['« Une convention de quoi ? Notariale ? »',0],['« Je dors sur place dès vendredi, et j\'ai un tableau avec l\'horaire de chaque stand. »',.5]]]]},
+seizieme:{p:'paris',lieu:'Terrasse place du Trocadéro, fin d\'après-midi.',npc:['h','Gaspard, 17 ans, doudoune brillante'],q:[
+ ['« Wesh, t\'étais à la soirée de Victoire ? »',[['« Grave, c\'était trop frais. Son père nous prête l\'appart à Megève pour l\'after. »',1],['« Non, j\'étais à une AG contre la réforme. »',0],['« J\'étais à la messe, avec mes parents. »',.25],['« Wesh, j\'y étais, j\'ai ramené mon chauffeur et mon DJ. »',.5]]],
+ ['« Tu fais quoi l\'année prochaine ? »',[['« Prépa, puis une école de commerce, comme papa. »',1],['« CAP plomberie, c\'est l\'avenir. »',0],['« Je lance ma start-up d\'IA. »',.25],['« Une année de césure en Australie pour me trouver, financée par papy. »',.5]]]]},
+kaira:{p:'cite',lieu:'Bas d\'immeuble en Seine-Saint-Denis, soirée d\'été.',npc:['h','Samy, 19 ans, Air Max Requin'],q:[
+ ['« Frère, t\'as vu le match hier ? »',[['« Le PSG, c\'était une dinguerie, frère. »',1],['« Je regardais un documentaire sur les castors. »',0],['« Pas regardé, je préfère le rugby. »',.25],['« J\'étais au stade, en tribune présidentielle, avec le président du club. »',.5]]],
+ ['« Elle est où ta sacoche ? »',[['« Toujours sur moi, frère, même pour dormir. »',1],['« Je l\'ai rangée dans mon cartable en cuir. »',.25],['« J\'ai un tote bag de librairie, c\'est mieux. »',0],['« J\'en ai trois, une pour chaque jour de la semaine. »',.5]]]]},
+btp:{p:'chantier',lieu:'Chantier à Créteil, 7 h, la bétonnière tourne.',npc:['h','Manuel, chef de chantier'],q:[
+ ['« Tu as fini le coffrage ? »',[['« Presque, chef. Il me reste le côté nord, après le café. »',1],['« Je fais d\'abord une pause méditation. »',0],['« Je demande au consultant s\'il a fait une slide là-dessus. »',.25],['« Fini, chef, et j\'ai refait le carrelage de ta camionnette au passage. »',.5]]],
+ ['« Tu viens voir le Benfica samedi ? »',[['« Bien sûr, avec la bifana et toute la famille. »',1],['« Je suis plutôt golf. »',.25],['« Je ne regarde jamais le foot. »',0],['« Bien sûr : maillot, écharpe, drapeau, et la cousine du gardien. »',.5]]]]},
+ysl:{p:'galerie',lieu:'Backstage d\'un défilé à Paris, néons et laque.',npc:['f','Anja, mannequin estonienne'],q:[
+ ['« Tu as mangé quelque chose aujourd\'hui ? »',[['« Un expresso. C\'est tout, comme tout le monde ici. »',1],['« Un tacos trois viandes, sauce algérienne. »',0],['« Un matcha latte et une salade de quinoa. »',.25],['« Je me nourris de lumière depuis la Fashion Week de février. »',.5]]],
+ ['Le styliste te demande de sourire.',[['« Je ne souris pas. Je regarde au loin, comme si j\'avais tout perdu. »',1],['« D\'accord ! Grand sourire avec les dents ! »',0],['« Je fais un clin d\'œil, c\'est plus fun. »',.25],['« Je pleure une seule larme, côté gauche, sur commande. »',.5]]]]},
+chasseur:{p:'foret',lieu:'Rendez-vous de chasse en Sologne, 7 h, brume sur l\'étang.',npc:['h','Hubert, président de la société de chasse'],q:[
+ ['« Votre chien a bien travaillé ? »',[['« Duc a été remarquable, un vrai chien de lignée. »',1],['« Je n\'ai pas de chien, j\'ai un chat. »',0],['« Il est resté à la maison, il préfère le canapé. »',.25],['« Duc est champion de France et il parle trois langues. »',.5]]],
+ ['« Un petit coup de gnôle pour se réchauffer ? »',[['« Avec plaisir, la fiole de grand-père est dans ma veste cirée. »',1],['« Non merci, j\'ai ma gourde de protéines. »',.25],['« Je ne bois pas avant mon cours de yoga. »',0],['« J\'ai apporté trois bouteilles et un saucisson de sanglier chassé à mains nues. »',.5]]]]},
+petanque:{p:'boulodrome',lieu:'Boulodrome sous les platanes à Marseille, 18 h.',npc:['h','Momo, 70 ans, casquette publicitaire'],q:[
+ ['« Tu tires ou tu pointes ? »',[['« Je pointe. Mais surtout, je commente. »',1],['« C\'est quoi la différence ? »',0],['« Je préfère le padel. »',.25],['« Je tire, je pointe, j\'arbitre et je tiens la buvette. »',.5]]],
+ ['« Et l\'OM, cette année ? »',[['« Cette année, c\'est la bonne. Comme l\'an dernier. »',1],['« Moi je suis pour le PSG. »',0],['« Je ne suis pas trop le foot. »',.25],['« Je suis le cousin du kiné de l\'entraîneur, je sais tout. »',.5]]]]},
+metal:{p:'festival',lieu:'Hellfest à Clisson, troisième jour, il pleut.',npc:['h','Thorgal, 45 ans, comptable dans la vraie vie'],q:[
+ ['« Tu viens voir quel groupe ? »',[['« Le groupe de doom de 23 h. Je les suis depuis la tournée de 98. »',1],['« Il y a de la variété française ? »',0],['« Je suis là pour le DJ set électro. »',.25],['« Tous. Je dors devant la scène depuis mercredi. »',.5]]],
+ ['« Tu veux une bière ? »',[['« Grave. Tiède, dans un gobelet, comme le veut la tradition. »',1],['« Plutôt un matcha latte au lait d\'avoine. »',0],['« Un verre de vin nature, si possible. »',.25],['« Six, et je les bois en plein pogo. »',.5]]]]},
+gothique:{p:'cimetiere',lieu:'Cimetière du Père-Lachaise à la tombée de la nuit.',npc:['f','Morgane, 28 ans, eye-liner jusqu\'aux tempes'],q:[
+ ['« Tu viens souvent ici ? »',[['« Tous les mardis. C\'est le seul endroit où je me sens compris. »',1],['« Non, je cherchais la sortie pour le fast-food. »',0],['« Je fais une visite pour mon blog de voyage. »',.25],['« J\'y dors, dans le caveau de mon arrière-grand-oncle. »',.5]]],
+ ['« Tu écoutes quoi en ce moment ? »',[['« Un vieil album de cold wave, en boucle, dans le noir. »',1],['« Le dernier tube de l\'été. »',.25],['« Des podcasts de motivation. »',0],['« Des chants grégoriens à l\'envers, sur vinyle, à la bougie. »',.5]]]]},
+teufeur:{p:'rave',lieu:'Free party dans un champ du Larzac, 5 h du matin, le caisson cogne.',npc:['h','Kévin, dit « Le Chien », 32 ans'],q:[
+ ['« T\'es venu comment ? »',[['« En camion aménagé, avec le son et le chien. »',1],['« En VTC berline. »',0],['« En TGV, puis en vélo électrique. »',.25],['« À pied depuis Montpellier, sans dormir, en suivant les basses. »',.5]]],
+ ['« Tu repars quand ? »',[['« Quand le son s\'arrête. Donc mardi, peut-être. »',1],['« Demain 9 h, j\'ai un comité de direction. »',0],['« Ce soir, il faut sortir le chien. »',.25],['« Jamais. J\'habite ici maintenant, j\'ai planté des tomates. »',.5]]]]},
+yoga:{p:'plage',lieu:'Retraite de yoga à Bali, cercle de méditation face à la mer.',npc:['f','Shanti, de son vrai nom Sandrine'],q:[
+ ['« Qu\'est-ce qui t\'a amené ici ? »',[['« J\'ai quitté mon CDI pour me reconnecter à mon souffle. »',1],['« Mon comité d\'entreprise avait un forfait. »',.25],['« Je me suis trompé d\'avion, je voulais aller à Dubaï. »',0],['« Mon chakra du cœur m\'a envoyé un mail. »',.5]]],
+ ['On te propose un smoothie.',[['« Avec plaisir : gingembre, curcuma et gratitude. »',1],['« Vous n\'avez pas un soda bien froid ? »',0],['« Un expresso serré, plutôt. »',.25],['« Seulement si les mangues ont été cueillies à la pleine lune par des moines. »',.5]]]]},
+consultant:{p:'bureau',lieu:'Open space d\'un cabinet de conseil, vendredi 18 h.',npc:['h','Thibault, manager'],q:[
+ ['« On se fait un point lundi sur le livrable ? »',[['« Carrément, je te bloque trente minutes et je t\'envoie un pré-read. »',1],['« Lundi, je suis en grève. »',0],['« On en parle autour d\'un pastis ? »',.25],['« Je te prépare un deck de 147 slides, avec une matrice 2×2 par page. »',.5]]],
+ ['« Ton week-end ? »',[['« Padel samedi, brunch dimanche, et quelques slides le soir. »',1],['« Une rave dans le Larzac. »',0],['« Lecture et cueillette de champignons. »',.25],['« Un Ironman, et je relis ma note sur l\'optimisation du sommeil. »',.5]]]]},
+profcp:{p:'ecole',t:'a b c d',lieu:'Classe de CP, 8 h 25, les élèves entrent.',npc:['h','Léo, 6 ans, une dent en moins','colo'],q:[
+ ['« Maîtresse, j\'ai perdu mon doudou ! »',[['« On le cherche ensemble, et après on fait la ronde des lettres. »',1],['« Tu es grand maintenant, débrouille-toi. »',0],['« Va voir le directeur. »',.25],['« On organise une battue avec toute l\'école et une cellule psychologique. »',.5]]],
+ ['Un parent te demande ce que tu fais pendant les vacances.',[['« Je corrige les cahiers et je découpe des étiquettes pour la rentrée. »',1],['« Je pars sur mon yacht à Saint-Tropez. »',0],['« Une retraite de yoga à Bali. »',.25],['« Je plastifie toute ma maison, par réflexe. »',.5]]]]},
+immo:{p:'salon',lieu:'Visite d\'un studio de 12 m² sur cour, à Limoges.',npc:['f','Mme Bernard, future acheteuse','caviar'],q:[
+ ['« C\'est un peu sombre, non ? »',[['« Je dirais intimiste. C\'est un vrai coup de cœur, très recherché. »',1],['« Oui, c\'est une cave, je ne vais pas vous mentir. »',0],['« On peut mettre une lampe. »',.25],['« Sombre ? C\'est le studio le plus lumineux de France, il a son propre microclimat. »',.5]]],
+ ['« Le prix est négociable ? »',[['« Il y a déjà trois offres, mais pour vous j\'appelle le propriétaire. »',1],['« Oui, divisez-le par deux. »',0],['« Je ne sais pas, je suis stagiaire. »',.25],['« Il y a 400 offres, dont celle d\'un prince. »',.5]]]]},
+crossfit:{p:'sport',t:'NO PAIN',lieu:'Box de CrossFit, 6 h du matin, musique à fond.',npc:['f','Jess, coach'],q:[
+ ['« T\'es chaud pour le WOD du jour ? »',[['« Chaud. Cent burpees, et je filme pour Instagram. »',1],['« Je peux faire du yoga dans un coin ? »',.25],['« C\'est quoi un WOD ? »',0],['« Je l\'ai déjà fait deux fois ce matin, avec un gilet lesté de 40 kilos. »',.5]]],
+ ['« Tu manges quoi après ? »',[['« Shaker protéiné, avocat et six blancs d\'œufs. »',1],['« Croissant et pain au chocolat. »',0],['« Un bol de quinoa, ça ira. »',.25],['« Un poulet entier, en marchant. »',.5]]]]},
+colo:{p:'camping',lieu:'Colonie de vacances dans les Vosges, veillée autour du feu.',npc:['h','Enzo, 9 ans'],q:[
+ ['« On peut se coucher à minuit ? »',[['« Non, extinction des feux à 22 h. Mais avant, une histoire de fantômes. »',1],['« Faites ce que vous voulez, je suis en pause. »',0],['« Il faut demander au directeur. »',.25],['« Non, et demain réveil à 6 h pour un grand jeu de quatorze heures. »',.5]]],
+ ['Un enfant pleure, il a le mal du pays.',[['« On appelle tes parents demain, et ce soir tu choisis la chanson du bus. »',1],['« Ça forge le caractère. »',0],['« Tiens, joue sur mon téléphone. »',.25],['« On organise un feu d\'artifice et un karaoké rien que pour toi. »',.5]]]]},
+mamie:{p:'marche',lieu:'Marché du samedi matin, devant le stand du fromager.',npc:['h','Le fromager, qui te connaît depuis trente ans','barista'],q:[
+ ['« Comme d\'habitude ? »',[['« Oui, un petit morceau de comté, et vous me mettez le reblochon de côté. »',1],['« Vous avez du fromage vegan ? »',.25],['« Je vais prendre un smoothie détox. »',0],['« Oui, et racontez-moi votre fille, votre chat et votre dentiste. »',.5]]],
+ ['Quelqu\'un te double dans la file.',[['« Je fais rouler mon cabas sur son pied, sans un mot. »',1],['« Je le filme pour TikTok. »',0],['« Je ne dis rien, ça ne vaut pas le coup. »',.25],['« J\'appelle la gendarmerie, puis le maire, puis le journal local. »',.5]]]]},
+dj:{p:'mariage',lieu:'Mariage à la salle des fêtes de Châteauroux, minuit.',npc:['f','La mariée, un peu pompette','jacquemus'],q:[
+ ['« Tu peux mettre un truc pour faire danser tonton ? »',[['« Je lance « Les Lacs du Connemara » et je prépare la chenille. »',1],['« Je ne passe que de la techno minimale. »',0],['« Je mets du jazz, c\'est plus calme. »',.25],['« Un medley de 45 minutes, avec fumigène et lâcher de colombes. »',.5]]],
+ ['« Ça va finir à quelle heure ? »',[['« Quand le dernier oncle tombe. Vers 5 h. »',1],['« 22 h, j\'ai une autre prestation. »',.25],['« Je suis payé jusqu\'à 23 h, après je débranche. »',0],['« Jamais, j\'ai prévu des sandwichs et un groupe électrogène. »',.5]]]]},
+agri:{p:'ferme',lieu:'Salon de l\'agriculture à Paris, devant ta vache Marguerite.',npc:['h','Un ministre en costume, entouré de caméras','banquier'],q:[
+ ['« Elle est magnifique ! Elle s\'appelle comment ? »',[['« Marguerite. Huit ans, 9 000 litres par an, et un meilleur caractère que vous. »',1],['« Je ne sais pas, je l\'ai louée. »',0],['« Bella, comme mon chien. »',.25],['« Marguerite, et elle a 400 000 abonnés sur Instagram. »',.5]]],
+ ['« Qu\'est-ce qu\'on peut faire pour vous ? »',[['« Moins de paperasse, et de la pluie au bon moment. »',1],['« Un selfie, pour ma story. »',0],['« Me trouver un poste à la Défense. »',.25],['« Me nommer ministre à votre place, dès lundi. »',.5]]]]},
+barista:{p:'cafe',lieu:'Café de spécialité à Belleville, rush de 9 h.',npc:['f','Une cliente pressée','consultant'],q:[
+ ['« Vous pouvez faire un latte au sirop de vanille ? »',[['« Pas de sirop ici, mais un flat white au lait d\'avoine qui sublime le grain. »',1],['« Bien sûr, avec chantilly et bonbons dessus. »',0],['« Oui, pas de problème. »',.25],['« Le sirop est une insulte au grain. Sortez, s\'il vous plaît. »',.5]]],
+ ['« Il est sympa, votre tablier ! »',[['« Merci, toile cirée, fait main par un artisan lyonnais. »',1],['« C\'est un sac poubelle, je n\'avais plus rien. »',0],['« Il vient d\'un grand magasin suédois. »',.25],['« Je l\'ai tissé moi-même avec les fibres de mes anciens tote bags. »',.5]]]]},
+philo:{p:'ecole',t:'« Je pense donc je suis »',lieu:'Salle de terminale, 8 h, tableau couvert de citations.',npc:['f','Inès, élève de terminale','supreme'],q:[
+ ['« Ça sert à quoi, la philo ? »',[['« Qu\'est-ce que tu entends par « servir » ? »',1],['« À rien, mais c\'est au bac. »',0],['« À trouver un métier bien payé. »',.25],['« Je te réponds en trois heures, avec Hegel, Kant et un tableau de quatre mètres. »',.5]]],
+ ['Un collègue te demande ce que tu fais ce week-end.',[['« Relire Spinoza en terrasse, avec mon écharpe. »',1],['« Une soirée « Spécial années 2000 » en boîte. »',0],['« Un tournoi de padel. »',.25],['« Écrire un essai sur le concept de week-end. »',.5]]]]},
+decathlon:{p:'foret',lieu:'Sentier de randonnée balisé, dimanche 10 h.',npc:['h','Un randonneur en polaire bleue'],q:[
+ ['« Vous allez jusqu\'où ? »',[['« Jusqu\'à la boulangerie du village. Mais j\'ai prévu pour trois jours. »',1],['« Je cherche un taxi, j\'ai un brunch. »',0],['« Je fais juste un tour. »',.25],['« GR20, puis l\'Everest, puis le tour du monde à vélo. »',.5]]],
+ ['« Elle est imperméable, votre veste ? »',[['« Imperméable, respirante et anti-UV. Et à 30 euros. »',1],['« C\'est du cachemire, il ne faut pas qu\'elle soit mouillée. »',0],['« Je ne sais pas, je l\'ai empruntée. »',.25],['« Elle résiste à l\'eau, au feu et aux attaques d\'ours. »',.5]]]]},
+parisienne:{p:'paris',lieu:'Rue pavée du Marais, 9 h, golden hour, un photographe accroupi.',npc:['h','Le photographe','hipster'],q:[
+ ['« Tu peux faire semblant de croquer la baguette ? »',[['« Je la tiens, je fais semblant de rire, mais je ne la mange pas. »',1],['« J\'en mange la moitié, j\'ai faim. »',.25],['« Je préfère un kebab, c\'est plus parisien. »',0],['« Je la tiens comme un violon et je fais tomber un croissant au ralenti. »',.5]]],
+ ['« Et après la photo ? »',[['« Café en terrasse. Je ne le bois pas, je le photographie. »',1],['« Je vais au magasin de sport. »',0],['« Je rentre travailler, j\'ai un point à 11 h. »',.25],['« Je traverse Paris en scooter, sans casque, en lisant Sartre. »',.5]]]]},
+touriste:{p:'paris',lieu:'Café en face de la tour Eiffel, plan de Paris à la main.',npc:['h','Un serveur parisien un peu sec','barista'],q:[
+ ['« Oui ? »',[['« Hello ! Un café au lait and a croissant, please ! Free refill ? »',1],['« Un expresso serré, merci. »',.25],['« Un kombucha au gingembre. »',0],['« Hello ! Can I have ze tour Eiffel to go ? »',.5]]],
+ ['« Vous restez combien de temps ? »',[['« Deux jours : Paris lundi, Rome mardi, Londres mercredi. »',1],['« Six mois, je fais un Erasmus. »',.25],['« J\'habite ici depuis quarante ans. »',0],['« Une heure. Mon bus de cinquante touristes m\'attend pour le Louvre en douze minutes. »',.5]]]]},
+rappeur:{p:'studio',lieu:'Studio d\'enregistrement dans une cave, 2 h du matin.',npc:['h','Le beatmaker, capuche sur la tête'],q:[
+ ['« T\'as écrit ton couplet ? »',[['« Ouais, je l\'ai écrit sur mon téléphone dans le RER. »',1],['« J\'écris à la plume, au calme, à la campagne. »',.25],['« Un couplet de quoi ? »',0],['« J\'en ai écrit 400, de quoi faire trois albums et une comédie musicale. »',.5]]],
+ ['« On le sort quand, le son ? »',[['« Vendredi minuit, avec le clip tourné dans le parking. »',1],['« Quand ma mère aura validé. »',.25],['« Jamais, c\'est pour moi. »',0],['« Demain, avec un featuring d\'une star américaine. Elle ne le sait pas encore. »',.5]]]]},
+golfeur:{p:'golf',lieu:'Golf de Deauville, trou n° 9, club-house en vue.',npc:['h','Jean-Pierre, 72 ans, partenaire de partie'],q:[
+ ['« Tu joues avec quel handicap ? »',[['« 18, mais je progresse depuis la retraite. »',1],['« C\'est quoi, un handicap ? »',0],['« Je joue surtout au padel. »',.25],['« Zéro. Je serais pro si mon dos me laissait tranquille. »',.5]]],
+ ['« Un verre au club-house ? »',[['« Avec plaisir, un whisky, et on refait la partie trou par trou. »',1],['« Non, je dois filer à une rave. »',0],['« Plutôt un smoothie détox. »',.25],['« Volontiers, et je vous raconte mes 36 parties de 1987, dans l\'ordre. »',.5]]]]},
+banquier:{p:'tour',lieu:'Salle de réunion au 40e étage, à la Défense, 23 h.',npc:['f','Ta managing director','banquier'],q:[
+ ['« Le deal se signe demain. Tu dors quand ? »',[['« Après la signature. Je me douche au bureau. »',1],['« Ce soir à 22 h, comme d\'habitude. »',0],['« Je fais une sieste de vingt minutes. »',.25],['« Je ne dors plus depuis 2019, c\'est une question de discipline. »',.5]]],
+ ['« Le client veut négocier les frais. »',[['« On lui offre un dîner étoilé, mais on ne baisse rien. »',1],['« On fait gratuit, ce sont des amis. »',0],['« Je demande à mon stagiaire. »',.25],['« On double les frais, il comprendra que c\'est du luxe. »',.5]]]]},
+motard:{p:'route',lieu:'Relais motard sur une route de campagne, dimanche midi.',npc:['h','Patrick, 58 ans, moto rutilante'],q:[
+ ['« Elle est à toi, la bécane ? »',[['« Ouais. Je la sors quand il fait beau, je l\'astique le samedi. »',1],['« Non, c\'est un vélo électrique. »',0],['« C\'est celle de mon beau-frère. »',.25],['« Ouais, je dors à côté d\'elle, dans le garage, sous une couverture. »',.5]]],
+ ['Un autre motard passe sur la route.',[['« Je le salue, deux doigts levés, évidemment. »',1],['« Je l\'ignore, je ne le connais pas. »',0],['« Je lui fais signe, comme pour un taxi. »',.25],['« Je le salue, je le suis sur 40 km et je l\'invite à mon mariage. »',.5]]]]},
+surfeur:{p:'plage',lieu:'Côte des Basques à Biarritz, 7 h, belle houle.',npc:['h','Mathis, moniteur de surf'],q:[
+ ['« T\'as vu la série qui arrive ? »',[['« Grave. J\'y vais, le boulot attendra. »',1],['« Je vérifie d\'abord la météo sur l\'appli, par prudence. »',.25],['« Une série de quoi ? Sur Netflix ? »',0],['« Grave, je la prends en tandem avec un dauphin. »',.5]]],
+ ['« Tu bosses aujourd\'hui ? »',[['« J\'ai posé ma journée. Enfin, j\'ai dit que j\'étais malade. »',1],['« Oui, réunion à 9 h, en costume. »',0],['« Oui, mais en télétravail. »',.25],['« Je ne travaille plus depuis 2012, je vis de la houle. »',.5]]]]},
+papabobo:{p:'parc',lieu:'Parc des Buttes-Chaumont, dimanche 11 h, café à la main.',npc:['f','Une autre maman du quartier'],q:[
+ ['« Il s\'appelle comment, votre bébé ? »',[['« Céleste. On hésitait avec Ulysse. »',1],['« Kevin. »',0],['« Jean-Michel, comme son grand-père. »',.25],['« Céleste-Ulysse-Prune, on n\'a pas réussi à choisir. »',.5]]],
+ ['« Vous le diversifiez comment ? »',[['« Purée de panais bio de l\'AMAP, faite maison. »',1],['« Petits pots, ça va plus vite. »',.25],['« Il mange des nuggets, il adore. »',0],['« Uniquement des légumes anciens, cueillis à la lune montante. »',.5]]]]}
+};
+
 /* ================= SON ================= */
 let AC=null;
 function ac(){ if(!state.sound) return null; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){ AC=null } return AC; }
@@ -1686,10 +1844,124 @@ function startThinking(){ $('#thinking').hidden=false; let i=0; $('#thinkLine').
 function stopThinking(){ clearInterval(thinkTimer); $('#thinking').hidden=true; }
 $('#cancelAsk').onclick=()=>askCtl?.abort();
 
+/* ================= ÉPREUVE DE SITUATION ================= */
+const SC_TREE=(x,y,s=1,c='#3E8E5A')=>`<rect x="${x-3*s}" y="${y}" width="${6*s}" height="${28*s}" fill="#7A4A22"/><circle cx="${x}" cy="${y-6*s}" r="${20*s}" fill="${c}"/><circle cx="${x-13*s}" cy="${y+3*s}" r="${13*s}" fill="${c}"/><circle cx="${x+13*s}" cy="${y+3*s}" r="${13*s}" fill="${c}"/>`;
+const SC_SKY=(a,b)=>{const id='sk'+(++UID);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${id})"/>`;};
+const SC_FLOOR=(c,y=200)=>`<rect y="${y}" width="400" height="${240-y}" fill="${c}"/>`;
+const SC_BUILD=(x,w,h,c)=>{let s=`<rect x="${x}" y="${200-h}" width="${w}" height="${h}" fill="${c}"/><rect x="${x-3}" y="${196-h}" width="${w+6}" height="6" fill="${shade(c,-.15)}"/>`;for(let yy=212-h;yy<185;yy+=26)for(let xx=x+8;xx<x+w-12;xx+=20)s+=`<rect x="${xx}" y="${yy}" width="10" height="16" fill="#5B6B8C" opacity=".55"/><rect x="${xx-2}" y="${yy+16}" width="14" height="2" fill="#2E3A5C"/>`;return s;};
+const SC_TXT=(x,y,t,size,fill,font='Bagel Fat One')=>`<text x="${x}" y="${y}" font-family="${font},Arial Black,sans-serif" font-size="${size}" fill="${fill}" text-anchor="middle">${esc(t)}</text>`;
+const SCENES={
+salon:t=>`<rect width="400" height="240" fill="#F3E7D6"/>${[20,140,260].map(x=>`<rect x="${x}" y="40" width="110" height="130" fill="none" stroke="#E2CFB2" stroke-width="3"/>`).join('')}<rect x="168" y="56" width="64" height="52" fill="#7C2040" stroke="#D9AE3E" stroke-width="5"/><path d="M180 96 Q200 70 220 96" stroke="#FFD24A" stroke-width="2" fill="none"/><path d="M200 0 V14" stroke="#B98317" stroke-width="2"/><ellipse cx="200" cy="22" rx="26" ry="8" fill="#FFE8A3"/>${[180,190,200,210,220].map(x=>`<circle cx="${x}" cy="30" r="3" fill="#FFF6D8"/>`).join('')}${SC_FLOOR('#B9824A')}${[0,40,80,120,160,200,240,280,320,360].map(x=>`<path d="M${x} 200 L${x-30} 240" stroke="#9A6A38"/>`).join('')}`,
+cafe:t=>`<rect width="400" height="240" fill="#B5674D"/>${Array.from({length:12},(_,i)=>`<path d="M0 ${i*18} H400" stroke="#9A523C"/>`).join('')}<rect x="150" y="24" width="100" height="60" rx="4" fill="#25232D"/>${[38,50,62,74].map(y=>`<path d="M162 ${y} H${200+Math.random()*36}" stroke="#F6F4EE" stroke-width="2" opacity=".8"/>`).join('')}${[60,120,280,340].map(x=>`<path d="M${x} 0 V30" stroke="#25232D"/><circle cx="${x}" cy="36" r="7" fill="#FFE8A3"/>`).join('')}<rect x="0" y="150" width="400" height="60" fill="#7A4A22"/><rect x="0" y="146" width="400" height="8" fill="#9A6A38"/><rect x="170" y="112" width="60" height="36" rx="4" fill="#C3C7CF"/><rect x="186" y="134" width="8" height="10" fill="#25232D"/><rect x="206" y="134" width="8" height="10" fill="#25232D"/>${SC_FLOOR('#3B2A1E',210)}`,
+galerie:t=>`<rect width="400" height="240" fill="#FAFAF7"/>${[[40,'#FF4F86','#25365E'],[170,'#FFC83D','#25C894'],[300,'#8E5BD8','#FF7A2F']].map(([x,a,b])=>`<rect x="${x}" y="44" width="70" height="86" fill="#fff" stroke="#25232D" stroke-width="3"/><circle cx="${x+28}" cy="76" r="18" fill="${a}"/><rect x="${x+30}" y="88" width="30" height="30" fill="${b}"/><path d="M${x+35} 0 L${x+5} 44 L${x+65} 44 Z" fill="#FFF6D8" opacity=".5"/>`).join('')}${SC_FLOOR('#E4E1DA')}`,
+fac:t=>`<rect width="400" height="240" fill="#E9E2D2"/><rect x="40" y="20" width="320" height="70" fill="#2F4A3A" stroke="#7A4A22" stroke-width="5"/><path d="M60 40 H200 M60 58 H160" stroke="#F6F4EE" stroke-width="2" opacity=".6"/><rect x="90" y="96" width="220" height="28" fill="#F6F4EE" stroke="#D92B3F" stroke-width="2" transform="rotate(-2 200 110)"/>${SC_TXT(200,117,t||'GRÈVE !',18,'#D92B3F')}${[150,172,194].map((y,i)=>`<rect x="${-10+i*6}" y="${y}" width="${420-i*12}" height="12" fill="#9A6A38"/>`).join('')}${SC_FLOOR('#7A4A22',214)}`,
+camping:t=>`${SC_SKY('#86CBFF','#FFE8C8')}<path d="M0 160 Q100 120 200 150 T400 140 V240 H0Z" fill="#7BB661"/>${SC_TREE(30,120,.9)}${SC_TREE(370,118,1)}<path d="M140 200 L180 140 L220 200 Z" fill="#FF7A2F"/><path d="M180 140 L180 200" stroke="#C25E22"/><rect x="250" y="146" width="96" height="50" rx="10" fill="#F6F4EE"/><rect x="262" y="156" width="30" height="18" rx="3" fill="#86CBFF"/><circle cx="270" cy="198" r="8" fill="#25232D"/><circle cx="330" cy="198" r="8" fill="#25232D"/>${SC_FLOOR('#6FA052',200)}<path d="M100 214 l8 -16 8 16z" fill="#FFC83D"/><path d="M104 214 l4 -9 4 9z" fill="#FF7A2F"/>`,
+club:t=>`<rect width="400" height="240" fill="#1B1030"/>${[['#FF4F86',60],['#25C894',200],['#86CBFF',340]].map(([c,x])=>`<path d="M${x} 0 L${x-60} 200 L${x+60} 200 Z" fill="${c}" opacity=".18"/>`).join('')}<circle cx="200" cy="34" r="20" fill="#C3C7CF"/>${[[192,28],[206,30],[198,42],[188,40],[212,40]].map(([x,y])=>`<rect x="${x}" y="${y}" width="5" height="5" fill="#fff" opacity=".8"/>`).join('')}${Array.from({length:10},(_,i)=>`<rect x="${i*40}" y="200" width="40" height="40" fill="${i%2?'#8E5BD8':'#FF4F86'}" opacity=".7"/>`).join('')}`,
+bureau:t=>`<rect width="400" height="240" fill="#EEF3FA"/><rect x="20" y="20" width="360" height="110" fill="#BFD9F2"/>${[30,70,100,150,190,240,290,330].map((x,i)=>`<rect x="${x}" y="${60+(i%3)*14}" width="30" height="${70-(i%3)*14}" fill="#8FA9C8"/>`).join('')}<path d="M140 20 V130 M260 20 V130" stroke="#fff" stroke-width="4"/><rect x="0" y="150" width="400" height="10" fill="#D9D2C4"/>${[60,200,340].map(x=>`<rect x="${x-28}" y="118" width="56" height="34" rx="2" fill="#25232D"/><rect x="${x-24}" y="122" width="48" height="26" fill="#86CBFF" opacity=".8"/>`).join('')}<path d="M380 200 L374 150 M380 200 L390 156 M380 200 L366 164" stroke="#25B472" stroke-width="5"/>${SC_FLOOR('#C9CEDA')}`,
+lavande:t=>`${SC_SKY('#FFD9A0','#FFF1D6')}<circle cx="320" cy="60" r="26" fill="#FFC83D"/>${SC_FLOOR('#9C7BD0',140)}${Array.from({length:9},(_,i)=>`<path d="M200 140 L${-200+i*100} 240" stroke="#7A5CB8" stroke-width="10"/>`).join('')}`,
+skate:t=>`${SC_SKY('#AFC8E0','#E6EEF6')}<rect x="0" y="40" width="400" height="16" fill="#8F96A6"/><rect x="40" y="56" width="16" height="150" fill="#8F96A6"/><rect x="340" y="56" width="16" height="150" fill="#8F96A6"/><path d="M0 200 Q60 200 90 150 L130 150 L130 200 Z" fill="#B7BCC8"/><path d="M400 200 Q340 200 310 160 L280 160 L280 200 Z" fill="#B7BCC8"/>${SC_TXT(200,120,'SK8',40,'#FF4F86')}${SC_FLOOR('#A4A9B5')}`,
+rue:t=>`${SC_SKY('#CFE6FF','#F3F7FF')}${SC_BUILD(0,140,150,'#EFE4CF')}${SC_BUILD(150,110,130,'#E8DCC3')}${SC_BUILD(270,130,160,'#F2E8D5')}<rect x="160" y="150" width="90" height="50" fill="#25232D"/><path d="M156 150 H254 L248 136 H162 Z" fill="#D92B3F"/>${SC_TXT(205,168,t||'STREET',12,'#fff')}${SC_FLOOR('#A6A3B0')}${Array.from({length:20},(_,i)=>`<path d="M${i*20} 200 V240" stroke="#8E8B98"/>`).join('')}`,
+paris:t=>`${SC_SKY('#FFD6C2','#E8F1FF')}<path d="M200 20 L186 140 L214 140 Z M178 140 L222 140 L232 200 L168 200 Z" fill="#6C6285" opacity=".85"/><path d="M190 110 H210 M184 160 H216" stroke="#E8F1FF" stroke-width="3"/>${SC_BUILD(0,130,110,'#EFE4CF')}${SC_BUILD(280,120,120,'#F2E8D5')}${SC_FLOOR('#B9B4C4')}${Array.from({length:20},(_,i)=>`<circle cx="${i*20+10}" cy="${214+(i%2)*12}" r="7" fill="#A9A3B6"/>`).join('')}`,
+yacht:t=>`${SC_SKY('#5FB8F2','#C8ECFF')}<circle cx="60" cy="50" r="24" fill="#FFE27A"/><rect y="120" width="400" height="50" fill="#1E7FC2"/><path d="M0 132 Q20 126 40 132 T80 132 T120 132 T160 132 T200 132 T240 132 T280 132 T320 132 T360 132 T400 132" stroke="#86CBFF" stroke-width="2" fill="none"/>${SC_FLOOR('#C99A63',170)}${Array.from({length:10},(_,i)=>`<path d="M0 ${176+i*7} H400" stroke="#B9824A"/>`).join('')}<path d="M0 150 H400" stroke="#F6F4EE" stroke-width="4"/>${Array.from({length:14},(_,i)=>`<path d="M${i*30} 150 V172" stroke="#F6F4EE" stroke-width="3"/>`).join('')}`,
+gaming:t=>`<rect width="400" height="240" fill="#140C24"/><path d="M0 150 H400" stroke="#FF4F86" stroke-width="4" opacity=".7"/><path d="M0 156 H400" stroke="#25C894" stroke-width="3" opacity=".6"/>${[120,200,280].map(x=>`<rect x="${x-34}" y="64" width="68" height="44" rx="3" fill="#25232D" stroke="#3B3352"/><rect x="${x-30}" y="68" width="60" height="36" fill="${x===200?'#8E5BD8':'#2E3A8C'}" opacity=".9"/>`).join('')}<rect x="60" y="130" width="280" height="12" fill="#25232D"/>${SC_TXT(200,92,'RAID',14,'#FFD24A')}${SC_FLOOR('#1F1533')}`,
+cite:t=>`${SC_SKY('#F2B5A0','#FFE8C8')}${[[0,70,170],[80,90,140],[180,100,180],[290,110,150]].map(([x,w,h])=>SC_BUILD(x,w,h,'#D9D2C4')).join('')}<rect x="330" y="150" width="4" height="50" fill="#25232D"/><rect x="318" y="146" width="28" height="4" fill="#FF7A2F"/>${SC_FLOOR('#8E8B98')}<rect x="40" y="186" width="60" height="6" fill="#7A4A22"/>`,
+chantier:t=>`${SC_SKY('#BFD9F2','#FFF1D6')}<path d="M300 200 V30 M300 34 H120 M300 34 L340 60 H300" stroke="#FFC83D" stroke-width="5" fill="none"/><path d="M150 34 V90" stroke="#25232D"/><rect x="142" y="90" width="16" height="12" fill="#25232D"/><rect x="0" y="140" width="400" height="60" fill="#E8DCC3"/>${Array.from({length:10},(_,i)=>`<path d="M${i*40} 140 V200" stroke="#C9BBA0"/>`).join('')}${[80,330].map(x=>`<path d="M${x-10} 210 L${x} 180 L${x+10} 210 Z" fill="#FF7A2F"/><path d="M${x-6} 198 H${x+6}" stroke="#fff" stroke-width="3"/>`).join('')}${SC_FLOOR('#B9A27A',205)}`,
+foret:t=>`${SC_SKY('#D6E4D8','#F0F4EC')}${[20,80,140,260,320,380].map((x,i)=>SC_TREE(x,110+(i%2)*14,1.2,i%2?'#2F6B45':'#3E8E5A')).join('')}<path d="M170 240 Q200 200 230 240 Z" fill="#C9B48A"/>${SC_FLOOR('#5C8A4A',204)}`,
+boulodrome:t=>`${SC_SKY('#86CBFF','#FFF1D6')}${[50,200,350].map(x=>`<rect x="${x-7}" y="70" width="14" height="130" fill="#C9B48A"/><circle cx="${x-2}" cy="110" r="5" fill="#E8DCC3"/><circle cx="${x+3}" cy="150" r="4" fill="#9A8A6A"/><circle cx="${x}" cy="50" r="46" fill="#4F8E4A"/>`).join('')}${SC_FLOOR('#E3CFA0',196)}${[[150,214],[170,220],[230,218],[200,226]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#A6A3B0"/>`).join('')}<circle cx="190" cy="222" r="2.5" fill="#D92B3F"/>`,
+festival:t=>`<rect width="400" height="240" fill="#1A1430"/><rect x="60" y="30" width="280" height="12" fill="#3B3352"/><rect x="60" y="30" width="10" height="140" fill="#3B3352"/><rect x="330" y="30" width="10" height="140" fill="#3B3352"/>${[100,160,240,300].map((x,i)=>`<path d="M${x} 42 L${x-30} 170 L${x+30} 170 Z" fill="${['#FF4F86','#FFC83D','#25C894','#8E5BD8'][i]}" opacity=".25"/>`).join('')}<rect x="60" y="150" width="280" height="20" fill="#25232D"/>${Array.from({length:22},(_,i)=>`<circle cx="${i*19+4}" cy="${200+(i%3)*6}" r="12" fill="#0D0A18"/>`).join('')}${SC_FLOOR('#0D0A18',206)}`,
+cimetiere:t=>`<rect width="400" height="240" fill="#2A1F45"/><circle cx="330" cy="50" r="24" fill="#F3EAFF"/><circle cx="340" cy="44" r="20" fill="#2A1F45"/>${[40,110,190,270,350].map((x,i)=>`<path d="M${x-16} 200 V${150-(i%2)*14} Q${x} ${132-(i%2)*14} ${x+16} ${150-(i%2)*14} V200 Z" fill="#6C6285"/>`).join('')}<path d="M230 200 V90 M230 120 L210 100 M230 110 L250 92" stroke="#1A1430" stroke-width="5" fill="none"/>${SC_FLOOR('#3B2E5E',196)}`,
+rave:t=>`<rect width="400" height="240" fill="#0E1224"/>${Array.from({length:8},(_,i)=>`<path d="M200 60 L${i*57} 0" stroke="${i%2?'#25C894':'#FF4F86'}" stroke-width="1.5" opacity=".7"/>`).join('')}${[140,180,220,260].map((x,i)=>`<rect x="${x-20}" y="${90+(i%2)*24}" width="40" height="${110-(i%2)*24}" fill="#25232D" stroke="#3B3352"/><circle cx="${x}" cy="${130+(i%2)*14}" r="13" fill="#0E1224" stroke="#6C6285" stroke-width="3"/>`).join('')}${SC_FLOOR('#2B3A22',200)}`,
+plage:t=>`${SC_SKY('#7CC8F5','#E2F6FF')}<circle cx="320" cy="56" r="22" fill="#FFE27A"/><rect y="120" width="400" height="50" fill="#2B9AD6"/><path d="M0 150 Q25 140 50 150 T100 150 T150 150 T200 150 T250 150 T300 150 T350 150 T400 150 V170 H0Z" fill="#E2F6FF" opacity=".7"/>${SC_FLOOR('#F2DFAE',168)}<path d="M60 200 L66 120" stroke="#7A4A22" stroke-width="3"/><path d="M20 126 Q66 96 112 126 Z" fill="#FF4F86"/>`,
+ecole:t=>`<rect width="400" height="240" fill="#E3F0E2"/>${'ABCDEFGHIJKLM'.split('').map((l,i)=>`<rect x="${10+i*30}" y="8" width="24" height="24" rx="3" fill="${['#FF4F86','#FFC83D','#25C894','#86CBFF','#8E5BD8'][i%5]}"/>`+SC_TXT(22+i*30,27,l,14,'#fff')).join('')}<rect x="70" y="44" width="260" height="96" fill="#2F4A3A" stroke="#C99A63" stroke-width="6"/>${SC_TXT(200,100,t||'a b c',22,'#F6F4EE','Caveat')}${[60,200,340].map(x=>`<rect x="${x-30}" y="176" width="60" height="8" fill="#C99A63"/><rect x="${x-26}" y="184" width="4" height="18" fill="#7A4A22"/><rect x="${x+22}" y="184" width="4" height="18" fill="#7A4A22"/>`).join('')}${SC_FLOOR('#C9D6C8',202)}`,
+sport:t=>`<rect width="400" height="240" fill="#55525F"/>${SC_TXT(200,56,t||'NO PAIN',34,'#FFD24A')}<rect x="40" y="80" width="320" height="80" fill="#8FA2B8" opacity=".35"/><rect x="20" y="164" width="360" height="8" fill="#25232D"/>${[50,90,130,270,310,350].map(x=>`<rect x="${x-10}" y="150" width="20" height="14" rx="3" fill="#25232D"/>`).join('')}${SC_FLOOR('#25232D')}`,
+marche:t=>`${SC_SKY('#BFE3FF','#FFF6E0')}${[[10,'#D92B3F'],[140,'#25B472'],[270,'#2E6FD6']].map(([x,c])=>`<path d="M${x} 90 H${x+120} L${x+112} 70 H${x+8} Z" fill="${c}"/>${Array.from({length:6},(_,i)=>`<rect x="${x+i*20}" y="90" width="10" height="12" fill="#fff"/>`).join('')}<rect x="${x+8}" y="140" width="104" height="40" fill="#C99A63"/>${Array.from({length:9},(_,i)=>`<circle cx="${x+18+i*11}" cy="${140-(i%2)*4}" r="6" fill="${['#FF7A2F','#C6F03A','#D92B3F','#FFC83D'][i%4]}"/>`).join('')}<path d="M${x+8} 90 V180 M${x+112} 90 V180" stroke="#7A4A22" stroke-width="3"/>`).join('')}${SC_FLOOR('#C9C4D2',196)}`,
+mariage:t=>`<rect width="400" height="240" fill="#EFE2C9"/><path d="M0 30 Q100 60 200 30 T400 30" stroke="#7A6E92" fill="none"/>${Array.from({length:20},(_,i)=>`<circle cx="${i*21}" cy="${38+Math.sin(i/3)*10}" r="3.5" fill="#FFE27A"/>`).join('')}${[60,340].map(x=>`<ellipse cx="${x}" cy="170" rx="44" ry="10" fill="#FFFDF8"/><rect x="${x-44}" y="170" width="88" height="26" fill="#FFFDF8"/>`).join('')}<rect x="130" y="196" width="140" height="44" fill="#9A6A38"/>${Array.from({length:7},(_,i)=>`<rect x="${130+i*20}" y="196" width="10" height="44" fill="#B9824A"/>`).join('')}${SC_FLOOR('#D9C9A8',206)}`,
+ferme:t=>`<rect width="400" height="240" fill="#DDE6EE"/>${Array.from({length:6},(_,i)=>`<path d="M${i*80} 0 L${i*80+40} 30 L${i*80+80} 0" stroke="#8F96A6" stroke-width="3" fill="none"/>`).join('')}${SC_FLOOR('#E8CF8E',190)}<g transform="translate(150 120)"><rect x="0" y="10" width="90" height="50" rx="16" fill="#FFFDF8"/><circle cx="20" cy="26" r="10" fill="#25232D"/><circle cx="60" cy="40" r="12" fill="#25232D"/><rect x="10" y="56" width="8" height="22" fill="#FFFDF8"/><rect x="70" y="56" width="8" height="22" fill="#FFFDF8"/><ellipse cx="96" cy="22" rx="16" ry="12" fill="#FFFDF8"/><ellipse cx="104" cy="28" rx="8" ry="6" fill="#FFB0C0"/><circle cx="92" cy="18" r="2" fill="#25232D"/><path d="M84 10 l-6 -6 M100 10 l6 -6" stroke="#C9B48A" stroke-width="3"/><circle cx="44" cy="64" r="6" fill="#FFB0C0"/></g><rect x="120" y="60" width="160" height="26" fill="#25B472"/>${SC_TXT(200,79,'1er PRIX',14,'#fff')}`,
+studio:t=>`<rect width="400" height="240" fill="#22182E"/>${Array.from({length:40},(_,i)=>`<path d="M${(i%10)*40} ${Math.floor(i/10)*30} l20 30 l20 -30" stroke="#3B2E4F" stroke-width="3" fill="none"/>`).join('')}<rect x="120" y="150" width="160" height="40" rx="3" fill="#3B3352"/>${Array.from({length:12},(_,i)=>`<rect x="${128+i*12}" y="${158+(i%3)*4}" width="4" height="14" fill="${i%2?'#25C894':'#FF4F86'}"/>`).join('')}<path d="M200 150 V90" stroke="#C3C7CF" stroke-width="3"/><rect x="192" y="74" width="16" height="22" rx="8" fill="#6C6285"/>${SC_FLOOR('#1A1224',200)}`,
+golf:t=>`${SC_SKY('#9BD3FF','#EAF7FF')}${SC_TREE(40,110,1,'#2F6B45')}${SC_TREE(360,104,1.1,'#2F6B45')}<path d="M0 150 Q200 110 400 150 V240 H0Z" fill="#6FBF5A"/><ellipse cx="240" cy="176" rx="70" ry="14" fill="#8ED16F"/><path d="M260 176 V110" stroke="#F6F4EE" stroke-width="2"/><path d="M260 110 L284 118 L260 126 Z" fill="#D92B3F"/><ellipse cx="120" cy="200" rx="40" ry="8" fill="#F2DFAE"/>`,
+tour:t=>`<rect width="400" height="240" fill="#0F1A33"/>${Array.from({length:18},(_,i)=>`<rect x="${i*22}" y="${60+(i%4)*14}" width="18" height="${140-(i%4)*14}" fill="#1D2B4D"/>`).join('')}${Array.from({length:60},(_,i)=>`<rect x="${(i*37)%396+2}" y="${80+(i*53)%110}" width="3" height="3" fill="#FFE27A" opacity=".8"/>`).join('')}<path d="M0 20 H400 M0 200 H400" stroke="#3B4A6A" stroke-width="6"/><path d="M130 20 V200 M270 20 V200" stroke="#3B4A6A" stroke-width="4"/>${SC_FLOOR('#2E2A3A',196)}<ellipse cx="200" cy="200" rx="120" ry="12" fill="#5A3A24"/>`,
+route:t=>`${SC_SKY('#9BD3FF','#FFF1D6')}<path d="M0 150 Q100 130 200 150 T400 140 V200 H0Z" fill="#8ED16F"/><rect x="250" y="96" width="140" height="80" fill="#C9A27A"/><path d="M244 96 H396 L380 76 H260 Z" fill="#7A2D2D"/>${SC_TXT(320,124,'RELAIS',16,'#FFF6D8')}<rect x="290" y="140" width="24" height="36" fill="#5A3A24"/>${SC_FLOOR('#55525F',196)}<path d="M0 218 H400" stroke="#FFF6D8" stroke-width="3" stroke-dasharray="20 14"/>`,
+parc:t=>`${SC_SKY('#AEE0FF','#F4FBFF')}${SC_TREE(50,120,1.1)}${SC_TREE(330,116,1.2,'#4F9E5A')}<ellipse cx="200" cy="176" rx="80" ry="16" fill="#86CBFF"/><path d="M180 172 q6 -8 12 0" stroke="#fff" fill="none"/>${SC_FLOOR('#8ED16F',184)}<rect x="250" y="186" width="70" height="6" fill="#7A4A22"/><rect x="250" y="176" width="70" height="5" fill="#7A4A22"/>`
+};
+function npcLook(tid,sex){
+  const e={}, cols={};
+  const pal=TRIBES[tid].pal.split(' ');
+  const best=cat=>ITEMS.filter(i=>i.cat===cat&&(i.aff[tid]||0)>=2&&!(sex==='h'&&i.cat==='dress')).sort((a,b)=>(b.aff[tid]||0)-(a.aff[tid]||0));
+  const dress=sex==='f'?best('dress')[0]:null;
+  if(dress && (dress.aff[tid]||0)>=3) e.dress=dress.id; else { const t=best('top')[0]||BY.tee_uni, b=best('bottom')[0]||BY['501']; e.top=t.id; e.bottom=b.id; }
+  e.shoes=(best('shoes')[0]||BY.sneaker||BY.veja).id;
+  ['jacket','hat','neck','glasses','prop','bag','ears','wrist'].forEach(c=>{ const it=best(c)[0]; if(it && (it.aff[tid]||0)>=3) e[c]=it.id; });
+  Object.values(e).forEach(id=>{ const it=BY[id]; cols[id]=it.colors.find(k=>pal.includes(k))||it.colors[0]; });
+  return {e,cols};
+}
+function placeAvatar(svg,x,y,h){ const w=(h*172/414).toFixed(1); return svg.replace('<svg viewBox=',`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox=`); }
+let SITU_CUR=null;
+function situFor(tid){ return SITU[tid]; }
+function renderScene(s){
+  const [nsex,,ntid]=s.npc, look=npcLook(TRIBES[ntid]?ntid:state.tribe,nsex);
+  const npcState={skin:pick(SKINS)[0],sex:nsex,hair:pick(HAIRS.filter(h=>h[2].includes(nsex)))[0],hairC:pick(HAIRC.slice(0,8)),morpho:'standard',height:'moyenne',beard:nsex==='h'&&Math.random()<.4?'courte':'aucune',expr:pick(['sourire','snob','blase']),brows:'normaux',det:{joues:true},equip:look.e,col:id=>look.cols[id]};
+  const bg=(SCENES[s.p]||SCENES.salon)(s.t);
+  $('#scene').innerHTML=`<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(s.lieu)}">${bg}${placeAvatar(myAvatar(),36,52,186)}${placeAvatar(avatarSvg(npcState),286,52,186)}</svg>`;
+}
+function startSitu(s){
+  SITU_CUR={s,i:0,answers:[]};
+  renderScene(s);
+  $('#situLieu').textContent=s.lieu;
+  $('#situWho').textContent=s.npc[1];
+  showQ();
+}
+function showQ(){
+  const {s,i}=SITU_CUR, [qt,opts]=s.q[i];
+  $('#situN').textContent=i+1; $('#situQ').textContent=qt;
+  const order=opts.map((o,k)=>k).sort(()=>Math.random()-.5);
+  $('#situA').innerHTML=order.map(k=>`<button class="ans" data-k="${k}">${esc(opts[k][0])}</button>`).join('');
+  $('#situFb').textContent=''; $('#situFb').className='situ-fb'; $('#situNext').hidden=true;
+}
+const FB={1:['Parfait. C\'est exactement ce qu\'on dirait.','ok'],.5:['Tu en fais trop, ça sonne faux.','mid'],.25:['Pas loin, mais ça trahit un autre style.','mid'],0:['Hors sujet total.','ko']};
+$('#situA').onclick=e=>{
+  const b=e.target.closest('.ans'); if(!b||b.disabled) return;
+  const {s,i}=SITU_CUR, opts=s.q[i][1], k=+b.dataset.k, sc=opts[k][1];
+  document.querySelectorAll('#situA .ans').forEach(x=>{ x.disabled=true; const v=opts[+x.dataset.k][1]; if(v===1) x.classList.add('best'); });
+  if(sc!==1) b.classList.add('wrong'); b.classList.add('chosen');
+  SITU_CUR.answers.push({q:s.q[i][0],a:opts[k][0],score:sc,best:opts.find(o=>o[1]===1)[0]});
+  const [msg,cls]=FB[sc]||FB[0]; $('#situFb').textContent=msg; $('#situFb').className='situ-fb '+cls;
+  tone(sc===1?880:sc>=.5?520:260,0,.18,'triangle',.08);
+  $('#situNext').hidden=false; $('#situNext').textContent = i+1<s.q.length ? 'Question suivante' : 'Voir le verdict';
+  $('#situClaude').hidden=true;
+};
+$('#situNext').onclick=()=>{
+  SITU_CUR.i++;
+  if(SITU_CUR.i<SITU_CUR.s.q.length){ showQ(); return; }
+  state.situScore=SITU_CUR.answers.reduce((a,x)=>a+x.score,0);
+  state.situAnswers=SITU_CUR.answers; state.situLieu=SITU_CUR.s.lieu; state.situWho=SITU_CUR.s.npc[1];
+  $('#situPanel').hidden=true; $('#askPanel').style.display='grid';
+  $('#briefMini').innerHTML+=` · épreuve de situation : <b>${fmt(state.situScore)}/2</b>`;
+};
+$('#situClaude').onclick=async()=>{
+  await sampleReady; if(!SAMPLE) return;
+  const btn=$('#situClaude'); btn.disabled=true; btn.textContent='Claude invente une situation…';
+  const th=tribe();
+  const prompt=`Tu écris une épreuve de mise en situation pour un jeu de mode en français. Le joueur doit incarner le style « ${th.name} » (indices : ${th.clues.join(' / ')}).
+Invente un lieu précis et drôle où ce personnage se trouverait, un interlocuteur typique de ce milieu, et 2 questions ou répliques que cet interlocuteur adresse au joueur.
+Pour chaque question, 4 réponses courtes (moins de 120 caractères) entre guillemets « » : une parfaite pour ce style (score 1), une qui en fait trop et sonne faux (score 0.5), une crédible mais typique d'un style voisin (score 0.25), une hors sujet (score 0). Pas trop facile : la réponse parfaite ne doit pas être la plus longue ni la plus évidente. Rien de vulgaire, rien sur le physique ou l'origine.
+Choisis le décor dans cette liste : ${Object.keys(SCENES).join(', ')}.
+Réponds uniquement avec ce JSON : {"decor":"...","lieu":"une phrase","interlocuteur":"nom et détail","sexe":"f ou h","questions":[{"q":"...","reponses":[{"t":"...","score":1},{"t":"...","score":0.5},{"t":"...","score":0.25},{"t":"...","score":0}]},{...}]}`;
+  try{
+    const out=await SAMPLE.json(prompt,{cache:false});
+    const qs=(out.questions||[]).slice(0,2).map(q=>[String(q.q||''),(q.reponses||[]).slice(0,4).map(r=>[String(r.t||''),[1,.5,.25,0].includes(Number(r.score))?Number(r.score):0])]);
+    if(qs.length!==2 || qs.some(q=>q[1].length!==4 || !q[1].some(r=>r[1]===1))) throw {code:'invalid_json'};
+    startSitu({p:SCENES[out.decor]?out.decor:'salon',lieu:String(out.lieu||''),npc:[out.sexe==='h'?'h':'f',String(out.interlocuteur||'Un inconnu')],q:qs});
+    btn.textContent='Situation inventée par Claude';
+  }catch(e){ btn.disabled=false; btn.textContent='Faire inventer une situation par Claude'; toast('Claude n\'a pas pu inventer de situation cette fois. On garde celle du jeu.'); }
+};
+
 function openRunway(){
   const booth=$('#booth'); booth.classList.remove('open');
   $('#avatarRunway').innerHTML=myAvatar();
-  $('#askPanel').style.display='grid'; $('#results').hidden=true; $('#results').innerHTML='';
+  $('#askPanel').style.display='none'; $('#results').hidden=true; $('#results').innerHTML='';
+  state.situScore=null; state.situAnswers=null; $('#situPanel').hidden=false; $('#situClaude').disabled=false; $('#situClaude').textContent='Faire inventer une situation par Claude';
+  sampleReady.then(()=>{ $('#situClaude').hidden=!SAMPLE || SITU_CUR?.answers.length>0; });
+  startSitu(situFor(state.tribe));
   stopThinking(); $('#askErr').hidden=true; $('#askActions').hidden=false; $('#validate').disabled=false;
   const th=tribe(); $('#briefMini').innerHTML=`Consigne : <b>${state.expert?'style mystère (mode expert)':th.name}</b> · budget ${eur(th.budget)} · ton panier ${eur(total())}`;
   setTimeout(()=>{ booth.classList.add('open'); swoosh(); }, reduce?0:450);
@@ -1713,7 +1985,9 @@ function score(){
   const extra=Math.min(1,extras*.25);
   const t=total(), over=Math.max(0,t-th.budget);
   const bud = over ? Math.max(-3,1-over/th.budget*6) : 1;
-  const final=Math.max(0,Math.min(10,Math.round((me.fit+me.harm+extra+bud-.5*(state.hints||0))*2)/2));
+  const outfit=me.fit+me.harm+extra+bud-.5*(state.hints||0);
+  const withSitu = state.situScore!=null ? outfit*.7+state.situScore*1.5 : outfit;
+  const final=Math.max(0,Math.min(10,Math.round(withSitu*2)/2));
   const ranks=Object.keys(TRIBES).map(k=>({k,s:styleOf(k,ids).style})).sort((a,b)=>b.s-a.s);
   const scored=ids.map(id=>({it:BY[id],v:BY[id].aff[state.tribe]||0}));
   const worst=scored.slice().sort((a,b)=>a.v-b.v)[0], bestItem=scored.slice().sort((a,b)=>b.v-a.v)[0];
@@ -1770,7 +2044,7 @@ function ticket(r){
     <div class="l"><span>dont TVA 20 %</span><span>${tva} €</span></div>
     <div class="l"><span>Budget consigne</span><span>${eur(r.th.budget)}</span></div>
     <div class="l ${r.over?'red':''}"><span>${r.over?'Dépassement':'Économisé'}</span><span>${eur(r.over||r.th.budget-r.t)}</span></div><hr>
-    <div class="c">Consigne : ${r.th.name}</div><div class="c">Note du jury : ${fmt(r.final)}/10</div>
+    <div class="c">Consigne : ${r.th.name}</div>${state.situAnswers?`<div class="c">Épreuve de situation : ${fmt(state.situScore)}/2</div>`:''}<div class="c">Note du jury : ${fmt(r.final)}/10</div>
     <div class="c">Ni repris ni échangé après passage du jury</div>
     <div class="barcode">${bars}</div><div class="c">N° ${String(Math.floor(Math.random()*900000)+100000)}</div>
   </div>`;
@@ -1803,7 +2077,7 @@ ${hasImg?'\nUne image du personnage habillé est jointe (dessin vectoriel simpli
 Repère calculé par le jeu, purement indicatif : ${fmt(r.final)}/10, et le look ressemble surtout au style « ${TRIBES[r.best].name} »${r.best===state.tribe?' (c\'est bien la consigne demandée)':''}. Tu peux t'en écarter si tu n'es pas d'accord.
 Attention : la consigne est le style demandé. Ressembler à la consigne est une RÉUSSITE, ne le reproche jamais au joueur. Ne critique que ce qui s'en éloigne.
 
-${state.expert?'Le joueur jouait en MODE EXPERT : il ne voyait que les indices, pas le nom du style. Sois exigeant, mais salue une vraie bonne déduction.\n\n':''}${state.hints?`Le joueur a demandé ${state.hints} conseil(s) au vendeur Karim : retire 0,5 point par conseil.\n\n`:''}Ce que tu juges : est-ce que le joueur a compris la DA, les codes culturels et les marques typiques de ce style ; la cohérence des couleurs ; le respect du budget. Sois précis : cite des pièces et des marques de la tenue.
+${state.expert?'Le joueur jouait en MODE EXPERT : il ne voyait que les indices, pas le nom du style. Sois exigeant, mais salue une vraie bonne déduction.\n\n':''}${state.situAnswers?`ÉPREUVE DE SITUATION (compte pour 30 % de la note finale, la tenue pour 70 %) : ${state.situLieu} Interlocuteur : ${state.situWho}.\n${state.situAnswers.map((x,i)=>`Question ${i+1} : ${x.q}\nRéponse du joueur : ${x.a} (évaluée ${x.score}/1 par le jeu${x.score<1?` ; la meilleure réponse était : ${x.best}`:''})`).join('\n')}\nIntègre cette épreuve dans la note finale (70 % tenue, 30 % épreuve) et fais commenter au moins une réponse par un membre du jury.\n\n`:''}${state.hints?`Le joueur a demandé ${state.hints} conseil(s) au vendeur Karim : retire 0,5 point par conseil.\n\n`:''}Ce que tu juges : est-ce que le joueur a compris la DA, les codes culturels et les marques typiques de ce style ; la cohérence des couleurs ; le respect du budget. Sois précis : cite des pièces et des marques de la tenue.
 Ton : jury d'émission de mode. Look raté : sois dur et drôle, tu peux insulter le look et dire au joueur qu'il n'a rien compris à la DA. Look réussi : compliments totalement exagérés, délirants. Entre les deux : piquant, passif-agressif. Tutoie le joueur.
 Règle stricte : ne commente JAMAIS le corps, la peau, la morphologie, le visage, les cheveux ou l'origine du personnage. Uniquement les vêtements, les accessoires, les choix, le budget. Pas d'insultes grossières ni discriminatoires.
 Le jury : Margaux (directrice artistique, juge la DA), Karim (vendeur depuis 1998, juge les pièces et les marques), Josette (cliente fidèle de 84 ans, aucun filtre, juge le budget et les couleurs). Chacun parle avec sa voix, 1 ou 2 phrases.
@@ -1870,6 +2144,7 @@ function renderResults(v,r,source){
     <div class="match"><h4>Proximité avec chaque style, d'après les pièces</h4>
       ${top.map(x=>`<div class="mrow ${x.k===state.tribe?'target':''}"><span class="t">${TRIBES[x.k].name}${x.k===state.tribe?' (consigne)':''}</span><span class="tr"><i style="width:${Math.round(x.s/8*100)}%"></i></span><span class="v">${Math.round(x.s/8*100)} %</span></div>`).join('')}
     </div>
+    ${state.situAnswers?`<div class="situ-res"><h4>Épreuve de situation · ${fmt(state.situScore)}/2</h4>${state.situAnswers.map(x=>`<div class="row"><span>${esc(x.q)}</span><span>Ta réponse : ${esc(x.a)} <b>${x.score===1?'parfait':x.score===.5?'trop':x.score===.25?'presque':'hors sujet'}</b></span>${x.score<1?`<span style="color:var(--muted)">La bonne : ${esc(x.best)}</span>`:''}</div>`).join('')}</div>`:''}
     ${ticket(r)}
     <div class="actions" style="justify-content:center"><button class="cta" id="again">Nouvelle consigne</button><button class="ghost" id="retry">Retourner en cabine</button></div>`;
   $('#again').onclick=()=>{ let n; do{ n=pick(Object.keys(TRIBES)) }while(n===state.tribe); state.tribe=n; state.hints=0; state.equip={}; state.tried=[]; state.tab='top'; go('door'); };
