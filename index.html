@@ -531,7 +531,7 @@ const TRIBES = {
     clues:['Debout à 5 h, la bétonnière n\'attend pas.','Le maillot du Benfica, c\'est sacré, même sur le chantier.','Tes chaussures ont une coque, ta ceinture porte un mètre ruban.','La banane contient les clés de la camionnette.']},
   ysl:{name:'Mannequin Saint Laurent', as:'un mannequin YSL', budget:6000, pal:'noir blanc argent or bordeaux gris',
     clues:['Tu n\'as pas mangé depuis la Fashion Week.','Le noir n\'est pas une couleur, c\'est un mode de vie.','Ta chemise est ouverte jusqu\'au nombril.','Ton jean est si étroit qu\'il faut deux assistants pour l\'enfiler.']},
-  chasseur:{name:'Chasseur de Sologne', as:'un chasseur de Sologne', budget:900, pal:'kaki vertb camel beige marine orange bordeaux gris',
+  chasseur:{name:'Chasseur de Sologne', as:'un chasseur de Sologne', budget:900, pal:'kaki vertb camel beige marine orange bordeaux gris argent or noir',
     clues:['L\'ouverture, c\'est le troisième dimanche de septembre.','Ton chien s\'appelle Duc et il a un meilleur pedigree que toi.','Le tweed, ce n\'est pas un style, c\'est une tradition.','Le orange fluo, c\'est pour ne pas finir dans le tableau de chasse.']},
   petanque:{name:'Pétanqueur de Marseille', as:'un pétanqueur marseillais', budget:120, pal:'blanc ciel beige marine jaune',
     clues:['Tu tires ou tu pointes ? Toi, tu commentes.','L\'apéro anisé, c\'est 18 h, pas une minute de plus.','Le maillot du club se porte aussi aux mariages.','Le marcel laisse respirer les épaules, et il a raison.']},
@@ -557,7 +557,7 @@ const TRIBES = {
     clues:['Le marché, c\'est mardi et samedi, à 8 h pétantes.','Le cabas à roulettes passe partout, surtout sur les pieds des autres.','Une goutte de pluie ? Le bonnet en plastique est prêt.','Tes chaussures sont orthopédiques et tu en es fière.']},
   dj:{name:'DJ de mariage', as:'un DJ de mariage', budget:250, pal:'noir argent violet bordeaux or blanc',
     clues:['Ton set commence toujours par « Les Lacs du Connemara ».','Ta chemise brille, ton gilet aussi.','Les lunettes noires restent sur le nez, même à minuit.','C\'est toi qui lances la chenille.']},
-  agri:{name:'Agriculteur au Salon de l\'agriculture', as:'un agriculteur au Salon', budget:200, pal:'marine kaki vertb vert gris rouge blanc',
+  agri:{name:'Agriculteur au Salon de l\'agriculture', as:'un agriculteur au Salon', budget:200, pal:'marine kaki vertb vert gris rouge blanc noir argent jaune beige',
     clues:['Tu es monté à Paris avec ta plus belle vache.','La combinaison de travail, c\'est aussi ta tenue du dimanche.','Ta casquette t\'a été offerte par la coopérative.','Un président va venir te serrer la main.']},
   barista:{name:'Barista de Belleville', as:'un barista de Belleville', budget:600, pal:'camel noir kaki moutarde bordeaux denim blanc',
     clues:['Ton latte art est plus soigné que ton appartement.','Le tablier en toile, c\'est ton armure.','Ton bonnet tient au-dessus des oreilles, par miracle.','Tes boots ont plus d\'ancienneté que la machine à café.']},
@@ -569,7 +569,7 @@ const TRIBES = {
 const TR = {n:'nolife',p:'seizieme',k:'kaira',q:'btp',y:'ysl',a:'chasseur',e:'petanque',m:'metal',t:'gothique',f:'teufeur',v:'yoga',l:'consultant',u:'dubai',b:'bourge',h:'hipster',c:'caviar',r:'revo',o:'boomer',g:'ringard',s:'silicon',j:'jacquemus',w:'carhartt',x:'supreme',d:'decathlon'};
 const CATS = [
   {k:'toi',l:'Toi'},{k:'top',l:'Hauts'},{k:'bottom',l:'Bas'},{k:'dress',l:'Robes'},{k:'shoes',l:'Chaussures'},{k:'socks',l:'Chaussettes'},
-  {k:'jacket',l:'Vestes'},{k:'neck',l:'Cou'},{k:'hat',l:'Tête'},{k:'ears',l:'Oreilles'},{k:'glasses',l:'Lunettes'},{k:'bag',l:'Sacs'},{k:'wrist',l:'Montres'}
+  {k:'jacket',l:'Vestes'},{k:'neck',l:'Cou'},{k:'hat',l:'Tête'},{k:'ears',l:'Oreilles'},{k:'glasses',l:'Lunettes'},{k:'bag',l:'Sacs'},{k:'prop',l:'Objets'},{k:'wrist',l:'Montres'}
 ];
 // [id, rayon, marque, nom, prix, couleurs, dessin, affinités par style, options]
 const RAW = [
@@ -791,6 +791,24 @@ const RAW = [
 ['cotte','dress','Lafont','Combinaison de travail',70,'marine kaki','coverall','',{}],
 ['casquette_coop','hat','Coopérative agricole','Casquette de la coop',0,'vert blanc','cap','',{print:'COOP'}],
 ['tablier','jacket','Atelier de Paris','Tablier en toile',65,'camel noir kaki','apron','',{}],
+['cles_yacht','prop','Port de Monaco','Clés du yacht de papa',0,'marine rouge blanc','keys','',{}],
+['livre','prop','Folio','Livre performatif « L\'Étranger »',8,'blanc','book','',{}],
+['fiole','prop','Sans marque','Fiole de whisky en étain',25,'argent','flask','',{}],
+['clope','prop','Tabac du coin','Cigarette roulée',1,'blanc','cig','',{}],
+['vapoteuse','prop','Vape Shop','Vapoteuse goût mangue',30,'violet rose ciel','vape','',{}],
+['matcha','prop','Café de spécialité','Matcha latte à emporter',7,'vert','matcha','',{}],
+['perche','prop','Boutique souvenirs','Perche à selfie',12,'noir rose','selfie','',{}],
+['mug','prop','Cadeau des élèves','Mug « Meilleure maîtresse du monde »',0,'blanc','mug','',{}],
+['skate','prop','Element','Skateboard',90,'noir rouge vert','skate','',{}],
+['padel','prop','Babolat','Raquette de padel',120,'noir ciel','padel','',{}],
+['baguette','prop','Boulangerie du coin','Baguette tradition',1,'beige','baguette','',{}],
+['canette','prop','Monster','Boisson énergisante',2,'vert noir','can','',{}],
+['vinyle','prop','Disquaire indépendant','Vinyle sous le bras',30,'orange jaune ciel','vinyl','',{}],
+['telerama','prop','Télérama','Télérama roulé sous le bras',4,'rouge','mag','',{}],
+['niveau','prop','Stanley','Niveau à bulle',25,'jaune','level','',{}],
+['macbook','prop','Apple','MacBook couvert de stickers',2499,'argent gris','laptop','',{}],
+['gobelet','prop','Festival','Gobelet de bière tiède',7,'jaune','cup','',{}],
+['rosaire_cafe','prop','Starbucks','Frappuccino caramel XXL',7,'beige','frap','',{}],
 ['rolex','wrist','Rolex','Montre héritée de Papy',0,'or argent','watch','b3 o1 g1 x1 r-2',{}],
 ['applewatch','wrist','Apple','Apple Watch Ultra',899,'argent noir','smartwatch','s3 d1 b-1 r-2',{}],
 ['casio','wrist','Casio','Montre F-91W',20,'noir or','casio','h3 r1 g1 w1 c1',{}],
@@ -825,6 +843,37 @@ agri:{cotte:3,casquette_coop:3,aigle:3,securite:2,flanelle:2,chemisette:1,polair
 barista:{tablier:3,watchhat:3,tee_poche:2,redwing:3,flanelle:2,apc:2,doubleknee:2,casio:2,ecaille:1,tote_lib:1,vans:1,detroit:1,louboutin:-3,moncler:-3,polo_rl:-2,crocs:-2,survet_lac:-3},
 philo:{colroule:3,echarpe:3,velours:3,blazer_vel:3,ecaille:3,paraboot:3,cartable:3,manteau:2,titane:2,beret:1,loupe:1,tee_box:-3,survet:-3,crocs:-3,hawai:-3,tn:-3}};
 Object.entries(AFF_ADD).forEach(([t,m])=>Object.entries(m).forEach(([id,v])=>{ if(BY[id]) BY[id].aff[t]=v; }));
+Object.entries({
+ cles_yacht:{seizieme:3,bourge:3,dubai:3,jacquemus:1,nolife:-2,revo:-3,btp:-3,teufeur:-3,colo:-2},
+ livre:{caviar:3,hipster:3,philo:3,revo:2,barista:2,profcp:1,ysl:1,kaira:-2,crossfit:-2,dubai:-2,nolife:-1},
+ fiole:{chasseur:3,metal:2,teufeur:2,dj:2,agri:1,boomer:1,gothique:1,crossfit:-3,yoga:-3,profcp:-3,colo:-3},
+ clope:{revo:3,teufeur:3,metal:2,gothique:2,ysl:2,btp:2,petanque:2,barista:1,crossfit:-3,yoga:-3,profcp:-3,colo:-3,mamie:-2},
+ vapoteuse:{ringard:3,kaira:2,nolife:2,dj:2,seizieme:1,ysl:-3,chasseur:-3,philo:-2,bourge:-2},
+ matcha:{yoga:3,barista:3,hipster:2,silicon:2,caviar:1,consultant:1,jacquemus:1,btp:-2,petanque:-3,agri:-2,metal:-2},
+ perche:{ringard:3,dubai:2,colo:1,boomer:1,ysl:-3,philo:-3,caviar:-2},
+ mug:{profcp:3,mamie:1,consultant:1,ysl:-3,dubai:-3},
+ skate:{carhartt:3,supreme:2,hipster:1,teufeur:1,revo:1,bourge:-2,ysl:-2,mamie:-3,immo:-3},
+ padel:{consultant:3,seizieme:2,bourge:2,silicon:1,immo:1,revo:-3,metal:-3,teufeur:-3},
+ baguette:{mamie:3,boomer:2,decathlon:2,petanque:1,profcp:1,dubai:-3,ysl:-3},
+ canette:{nolife:3,teufeur:2,kaira:1,btp:1,colo:1,crossfit:-1,yoga:-3,bourge:-3,philo:-2},
+ vinyle:{hipster:3,barista:2,dj:2,caviar:1,philo:1,silicon:-1},
+ telerama:{caviar:3,philo:2,profcp:1,boomer:1,kaira:-3,dubai:-3,nolife:-2},
+ niveau:{btp:3,agri:1,carhartt:1,ysl:-3,dubai:-3},
+ macbook:{silicon:3,consultant:2,hipster:2,barista:1,nolife:1,revo:-2,btp:-2},
+ gobelet:{metal:3,teufeur:2,petanque:1,ringard:1,colo:-3,yoga:-3},
+ rosaire_cafe:{seizieme:2,ringard:2,consultant:1,dubai:1,barista:-3,hipster:-3,philo:-2}
+}).forEach(([id,m])=>Object.assign(BY[id].aff,m));
+/* équilibrage : plus de pièces phares pour les styles qui en manquaient */
+Object.entries({
+ btp:{casio:3,marcel:3}, ysl:{wayfarer:3,choker:2,robe_noire:3,louboutin:3}, chasseur:{velours:3,torsade:3,paraboot:3,rolex:2,cordon:2},
+ petanque:{bermuda:3,sacoche:3,claquettes:3,oakley:3}, teufeur:{cargo:3,parka:3,bob:3,docs:3,bandana:3,zip_gris:3},
+ yoga:{tongs:3,birk:3,lin:3,jupe_longue:3,robe_lin:3,bracelets:3}, colo:{bob:3,bermuda:3,cap_rando:3,sandales_rando:3,crocs:3,quechua20:3},
+ dj:{pointues:3,pinces:3,chaine:3,casque:3,costume_brillant:3}, agri:{securite:3,flanelle:3,polaire_q:3,sansmanches:2,gilet_hv:2,casio:3,fiole:2,niveau:2,baguette:2},
+ barista:{tee_poche:3,flanelle:3,apc:3,doubleknee:3,casio:3},
+ chasseur2:{}, agri2:{}
+}).forEach(([t,m])=>Object.entries(m).forEach(([id,v])=>{ if(BY[id]) BY[id].aff[t]=v; }));
+/* budgets recalés pour que la tenue idéale de chaque style tienne dedans */
+Object.entries({revo:340,nolife:270,kaira:750,btp:210,petanque:260,metal:990,teufeur:380,profcp:610,immo:880,crossfit:770,mamie:600,dj:970,philo:2030}).forEach(([t,v])=>{ TRIBES[t].budget=v; });
 Object.entries({rolex:3,chaine:2,aviator:2,y2k:2,tee_box:1,nuptse:1,af1:1,applewatch:2,trench:1,cap_box:1,hoodie_box:1,banane:1,chiquito:2,sacoche:1}).forEach(([id,v])=>BY[id].aff.dubai=v);
 
 const SKINS = [['#F8DCC6','Très claire'],['#F1C7A6','Claire'],['#E3B288','Dorée'],['#CC9567','Mate'],['#B07A4E','Olive'],['#8E5A38','Brune'],['#6A4029','Foncée'],['#47291A','Ébène']];
@@ -1138,12 +1187,32 @@ function shoeSide(draw,c){
   }
   return soleR;
 }
+Object.assign(DRAW,{
+keys:(c)=>`<circle cx="55" cy="225" r="4" fill="none" stroke="#C3C7CF" stroke-width="1.6"/><path d="M53 228 L49 240 L52 241 M57 228 L60 242 L63 241" stroke="#C3C7CF" stroke-width="2.2" fill="none"/><rect x="58" y="229" width="16" height="8" rx="4" fill="${c}" stroke="#F6F4EE" stroke-width="1"/><path d="M63 233 L69 233" stroke="#F6F4EE" stroke-width="1"/>`,
+book:()=>`<g transform="rotate(-12 50 214)"><rect x="38" y="196" width="22" height="30" rx="1.5" fill="#F3E9D2" stroke="#2E3A5C" stroke-width=".8"/><rect x="38" y="196" width="3" height="30" fill="#2E3A5C"/><path d="M44 203 L56 203 M44 207 L54 207" stroke="#2E3A5C" stroke-width="1"/><rect x="44" y="212" width="10" height="8" fill="#B5452F" opacity=".8"/></g>`,
+flask:(c)=>`<rect x="46" y="200" width="17" height="24" rx="5" fill="${c}" stroke="#8A8FA0" stroke-width=".8"/><rect x="51" y="194" width="7" height="7" rx="1" fill="#8A8FA0"/><path d="M49 204 L49 218" stroke="#fff" stroke-width="1.6" opacity=".7"/>`,
+cig:()=>`<g transform="rotate(-24 58 216)"><rect x="57" y="215" width="17" height="2.6" fill="#F6F4EE"/><rect x="57" y="215" width="5" height="2.6" fill="#E8A93B"/><rect x="73" y="215" width="1.6" height="2.6" fill="#FF7A2F"/></g><path d="M74 205 Q70 196 76 188 Q82 180 76 170" stroke="#B9B6C2" stroke-width="1.6" fill="none" opacity=".7"/>`,
+vape:(c)=>`<rect x="49" y="200" width="10" height="24" rx="3" fill="#25232D"/><rect x="49" y="208" width="10" height="6" fill="${c}"/><circle cx="58" cy="192" r="5" fill="#E6E4EC" opacity=".8"/><circle cx="64" cy="186" r="7" fill="#E6E4EC" opacity=".7"/><circle cx="72" cy="182" r="5" fill="#E6E4EC" opacity=".6"/>`,
+matcha:()=>`<path d="M45 202 L65 202 L62 230 L48 230 Z" fill="#FFFDF8" stroke="#D9D2C4"/><path d="M47 214 L63 214 L62 230 L48 230 Z" fill="#9BC26B"/><rect x="44" y="198" width="22" height="5" rx="2" fill="#F6F4EE" stroke="#D9D2C4"/><path d="M58 198 L62 184" stroke="#25B472" stroke-width="2"/>`,
+selfie:(c)=>`<path d="M54 210 L30 120" stroke="${c}" stroke-width="2.6"/><rect x="20" y="104" width="16" height="26" rx="3" fill="#25232D" transform="rotate(-15 28 117)"/><rect x="23" y="107" width="10" height="18" rx="1" fill="#86CBFF" transform="rotate(-15 28 117)"/>`,
+mug:()=>`<rect x="44" y="204" width="20" height="22" rx="3" fill="#FFFDF8" stroke="#D9D2C4"/><path d="M64 208 Q72 210 70 218 Q68 222 64 222" stroke="#D9D2C4" stroke-width="2.4" fill="none"/><path d="M54 216 C52 212 48 213 49 216 L54 221 L59 216 C60 213 56 212 54 216 Z" fill="#D92B3F"/>`,
+skate:(c)=>`<rect x="30" y="164" width="14" height="88" rx="7" fill="${c}"/><rect x="32" y="168" width="10" height="80" rx="5" fill="#25232D" opacity=".35"/><circle cx="28" cy="180" r="3" fill="#F6F4EE"/><circle cx="46" cy="180" r="3" fill="#F6F4EE"/><circle cx="28" cy="236" r="3" fill="#F6F4EE"/><circle cx="46" cy="236" r="3" fill="#F6F4EE"/>`,
+padel:(c)=>`<rect x="52" y="214" width="5" height="18" rx="2" fill="#25232D"/><ellipse cx="54" cy="250" rx="15" ry="19" fill="${c}"/>`+[[48,242],[54,242],[60,242],[48,250],[54,250],[60,250],[51,258],[57,258]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#F6F4EE"/>`).join(''),
+baguette:()=>`<g transform="rotate(24 40 200)"><rect x="34" y="150" width="11" height="96" rx="5.5" fill="#D9A35A"/>`+[165,182,199,216,233].map(y=>`<path d="M36 ${y} L43 ${y-6}" stroke="#F3D59B" stroke-width="2"/>`).join('')+`</g>`,
+can:(c)=>`<rect x="47" y="202" width="14" height="24" rx="3" fill="${c}"/><rect x="47" y="202" width="14" height="3" fill="#C3C7CF"/><path d="M50 210 L54 218 L58 210" stroke="#C6F03A" stroke-width="2" fill="none"/>`,
+vinyl:(c)=>`<circle cx="50" cy="196" r="15" fill="#25232D"/><circle cx="50" cy="196" r="4" fill="#D92B3F"/><rect x="28" y="190" width="32" height="32" rx="1" fill="${c}"/><circle cx="44" cy="206" r="8" fill="none" stroke="#F6F4EE" stroke-width="1.5"/>`,
+mag:(c)=>`<g transform="rotate(-30 46 206)"><rect x="40" y="180" width="12" height="50" rx="5" fill="#F6F4EE" stroke="#D9D2C4"/><rect x="40" y="184" width="12" height="10" fill="${c}"/><path d="M43 200 L49 200 M43 206 L49 206 M43 212 L49 212" stroke="#A6A3B0" stroke-width="1"/></g>`,
+level:(c)=>`<g transform="rotate(-8 50 230)"><rect x="24" y="224" width="58" height="10" rx="2" fill="${c}"/><rect x="48" y="226" width="10" height="6" rx="3" fill="#C6F03A" stroke="#25232D" stroke-width=".6"/><circle cx="53" cy="229" r="1.6" fill="#fff"/></g>`,
+laptop:(c)=>`<g transform="rotate(-6 46 206)"><rect x="26" y="192" width="40" height="28" rx="3" fill="${c}"/><circle cx="34" cy="200" r="4" fill="#FF4F86"/><rect x="42" y="196" width="10" height="6" rx="1" fill="#25B472"/><circle cx="58" cy="212" r="4" fill="#FFC83D"/><rect x="32" y="210" width="12" height="5" fill="#86CBFF"/></g>`,
+cup:()=>`<path d="M44 202 L64 202 L61 230 L47 230 Z" fill="#FFC83D" fill-opacity=".85" stroke="#C3C7CF"/><path d="M44 202 Q48 196 54 199 Q60 195 64 202 Z" fill="#FFFDF8"/>`,
+frap:()=>`<path d="M44 200 L64 200 L61 232 L47 232 Z" fill="#E8D3B0" stroke="#D9D2C4"/><path d="M44 200 Q54 186 64 200 Z" fill="#FFFDF8"/><path d="M46 196 Q54 192 62 196" stroke="#B9824A" stroke-width="1.6" fill="none"/><path d="M56 192 L60 176" stroke="#25B472" stroke-width="2.2"/><circle cx="54" cy="215" r="4" fill="#25B472"/>`
+});
 const BACK = {
   hoodie:c=>`<path d="M76 106 Q72 80 100 82 Q128 80 124 106 Z" fill="${det(c)}"/>`,
   kway:c=>`<path d="M78 104 Q74 84 100 84 Q126 84 122 104 Z" fill="${det(c)}"/>`,
   parka:c=>`<path d="M78 104 Q74 84 100 84 Q126 84 122 104 Z" fill="${det(c)}"/>`
 };
-const THUMB = {bottle:'128 178 34 58',trolley:'124 200 60 124',whistle:'78 92 44 60',woodbeads:'78 90 44 50',rainbonnet:'60 8 80 84',coverall:'30 80 140 280',apron:'50 84 100 184',dress:'30 80 140 262',ears:'64 44 72 40',headphones:'62 10 76 66',headsetRGB:'62 10 76 72',wired:'62 52 76 124',tights:'60 186 80 176',fishnet:'60 186 80 176',kelly:'116 200 56 56',basket:'116 200 56 58',top:'34 78 132 140',bottom:'50 182 100 184',shoes:'60 300 80 64',socks:'62 286 76 76',jacket:'30 80 140 196',neck:'56 56 88 128',
+const THUMB = {keys:'36 214 44 34',book:'30 188 40 46',flask:'38 188 34 42',cig:'44 164 42 64',vape:'40 176 40 54',matcha:'38 176 34 60',selfie:'12 98 50 120',mug:'38 198 38 34',skate:'18 158 38 100',padel:'34 210 40 64',baguette:'10 148 80 104',can:'40 196 28 36',vinyl:'24 178 44 48',mag:'22 176 50 62',level:'20 214 66 26',laptop:'20 184 54 44',cup:'38 190 32 46',frap:'38 172 34 64',bottle:'128 178 34 58',trolley:'124 200 60 124',whistle:'78 92 44 60',woodbeads:'78 90 44 50',rainbonnet:'60 8 80 84',coverall:'30 80 140 280',apron:'50 84 100 184',dress:'30 80 140 262',ears:'64 44 72 40',headphones:'62 10 76 66',headsetRGB:'62 10 76 72',wired:'62 52 76 124',tights:'60 186 80 176',fishnet:'60 186 80 176',kelly:'116 200 56 56',basket:'116 200 56 58',top:'34 78 132 140',bottom:'50 182 100 184',shoes:'60 300 80 64',socks:'62 286 76 76',jacket:'30 80 140 196',neck:'56 56 88 128',
   hat:'46 0 108 66',glasses:'68 44 64 32',wrist:'42 188 28 28',
   tote:'118 96 62 116',backpack:'118 96 62 104',pliage:'118 96 66 118',fanny:'64 96 72 94',sacoche:'64 96 92 108',minibag:'132 210 26 30',briefcase:'122 204 48 52'};
 
@@ -1311,7 +1380,7 @@ function avatarSvg(o){
       <g transform="${X(sh)}">${bodyUpper(o)}</g>
       <g transform="${X(hip)}">${bodyLower(o)}${g('socks')}${g('bottom')}${g('shoes')}</g>
       <g transform="${X(mid)}">${g('dress')}</g>
-      <g transform="${X(sh)}">${back}${g('top')}${under?g('neck'):''}${g('jacket')}${belly}${under?'':g('neck')}${g('bag')}${g('wrist')}</g>
+      <g transform="${X(sh)}">${back}${g('top')}${under?g('neck'):''}${g('jacket')}${belly}${under?'':g('neck')}${g('bag')}${g('wrist')}${g('prop')}</g>
       ${headBase(o.skin)}${m?'':beardSvg(o.beard,o.hairC)}${m?'':faceSvg(o)}${m?'':hairFront(o.hair,o.hairC)}${g('ears')}${g('hat')}${g('glasses')}
     </g></svg>`;
   ARMK=1; return out;
@@ -1426,6 +1495,7 @@ function renderCabinProps(){
   $('#stool').innerHTML=`<svg viewBox="0 0 100 110" aria-hidden="true">${stack}<ellipse cx="50" cy="62" rx="44" ry="8" fill="#B9824A"/><rect x="6" y="60" width="88" height="8" fill="#9A6A38"/><path d="M16 66 L12 108 M84 66 L88 108 M36 68 L34 108 M64 68 L66 108" stroke="#7A4A22" stroke-width="5" stroke-linecap="round"/></svg>`;
 }
 const FLOORS=[
+ {k:4,label:'4',name:'Objets de mise en scène',cats:['prop'],wall:'#FFF6CC',disp:'counter'},
  {k:3,label:'3',name:'Salon coiffure & tatouage',cats:['toi'],wall:'#FFE6F0',disp:'salon'},
  {k:2,label:'2',name:'Pantalons, jupes & shorts',cats:['bottom'],wall:'#E3ECFF',disp:'rack'},
  {k:1,label:'1',name:'Hauts, robes & vestes',cats:['top','dress','jacket'],wall:'#F1E4FF',disp:'rack'},
@@ -1575,7 +1645,7 @@ function styleOf(tid, ids){
 function score(){
   const th=tribe(), ids=Object.values(state.equip);
   const me=styleOf(state.tribe,ids);
-  const extras=['socks','jacket','neck','hat','ears','glasses','bag','wrist'].filter(k=>state.equip[k]).length;
+  const extras=['socks','jacket','neck','hat','ears','glasses','bag','wrist','prop'].filter(k=>state.equip[k]).length;
   const extra=Math.min(1,extras*.25);
   const t=total(), over=Math.max(0,t-th.budget);
   const bud = over ? Math.max(-3,1-over/th.budget*6) : 1;
@@ -1620,8 +1690,8 @@ function headline(r){
   const T=r.th, B=TRIBES[r.best];
   if(r.final>=9) return ['Chef-d\'œuvre absolu', pick([`Je n'ai jamais rien vu d'aussi beau. La Joconde se sent mal habillée à côté de toi.`,`Le jury demande ta main. Les trois en même temps. On réglera ça entre nous.`,`On devrait te classer monument historique. « ${T.name} » n'existait pas vraiment avant toi.`])];
   if(r.final>=7.5) return ['Très, très fort', pick([`Tu as compris « ${T.name} » mieux que les gens qui le vivent au quotidien.`,`Si ce look était une action en bourse, on aurait tous acheté.`])];
-  if(r.final>=5.5) return ['Mouais', pick([`C'est… un choix. On respecte le courage, pas le résultat.`,`Ni honteux ni réussi. Le genre de look qu'on oublie avant d'avoir fini de le regarder.`])];
-  if(r.final>=3.5) return ['Raté', pick([`On dirait que tu t'es habillé dans le noir, pendant un séisme.`,`On t'a demandé ${T.as}, on a eu ${B.as} qui a perdu un pari.`])];
+  if(r.final>=5.5) return ['Mouais', r.best!==state.tribe ? `Tu voulais faire ${T.as}, mais on voit surtout ${B.as}. Presque.` : pick([`C'est… un choix. On respecte le courage, pas le résultat.`,`Ni honteux ni réussi. Le genre de look qu'on oublie avant d'avoir fini de le regarder.`])];
+  if(r.final>=3.5) return ['Raté', r.best!==state.tribe ? `On t'a demandé ${T.as}, on a eu ${B.as} qui a perdu un pari.` : pick([`On dirait que tu t'es habillé dans le noir, pendant un séisme.`,`L'idée de ${T.as} est là, mais l'exécution est restée dans la cabine.`])];
   return ['Catastrophe nationale', pick([`Tu n'as rien compris à la DA. Rien. Le jury a besoin d'une minute, et d'un verre.`,`Même le mannequin de la vitrine a détourné le regard. Il n'a pas de visage, et il a quand même détourné le regard.`,`On t'a dit « ${T.name} ». Tu as entendu quoi, exactement ?`])];
 }
 function ticket(r){
@@ -1666,7 +1736,8 @@ Budget : ${th.budget} €. Total du panier : ${r.t} €${r.over?` (dépassement 
 TENUE PORTÉE :
 ${lines}
 ${hasImg?'\nUne image du personnage habillé est jointe (dessin vectoriel simplifié du jeu).\n':''}
-Repère calculé par le jeu, purement indicatif : ${fmt(r.final)}/10, et le look ressemble surtout au style « ${TRIBES[r.best].name} ». Tu peux t'en écarter si tu n'es pas d'accord.
+Repère calculé par le jeu, purement indicatif : ${fmt(r.final)}/10, et le look ressemble surtout au style « ${TRIBES[r.best].name} »${r.best===state.tribe?' (c\'est bien la consigne demandée)':''}. Tu peux t'en écarter si tu n'es pas d'accord.
+Attention : la consigne est le style demandé. Ressembler à la consigne est une RÉUSSITE, ne le reproche jamais au joueur. Ne critique que ce qui s'en éloigne.
 
 ${state.expert?'Le joueur jouait en MODE EXPERT : il ne voyait que les indices, pas le nom du style. Sois exigeant, mais salue une vraie bonne déduction.\n\n':''}${state.hints?`Le joueur a demandé ${state.hints} conseil(s) au vendeur Karim : retire 0,5 point par conseil.\n\n`:''}Ce que tu juges : est-ce que le joueur a compris la DA, les codes culturels et les marques typiques de ce style ; la cohérence des couleurs ; le respect du budget. Sois précis : cite des pièces et des marques de la tenue.
 Ton : jury d'émission de mode. Look raté : sois dur et drôle, tu peux insulter le look et dire au joueur qu'il n'a rien compris à la DA. Look réussi : compliments totalement exagérés, délirants. Entre les deux : piquant, passif-agressif. Tutoie le joueur.
